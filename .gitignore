@@ -1,0 +1,14 @@
+# Không đưa lên mạng: tên và bình luận người xem, cài đặt riêng của máy, thư viện tải lại được
+node_modules/
+data/
+.env
+.venv/
+__pycache__/
+*.sqlite*
+*.log
+~$*
+.DS_Store
+.claude/settings.local.json
+
+# Tạo lại bằng: bun template/cong-cu/kiem-chung.mjs <mã-live> --chay
+KET-QUA-KIEM-TRA.txt

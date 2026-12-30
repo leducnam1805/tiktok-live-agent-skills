@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Live 9:16</title>
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/400.css" />
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/600.css" />
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/700.css" />
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/800.css" />
+  <link rel="stylesheet" href="/phong/charm/700.css" />
+  <link rel="icon" type="image/svg+xml" href="/chu-de/favicon.svg" />
+  <link rel="stylesheet" href="/css/khung.css" />
+  <link rel="stylesheet" href="/chu-de/san-khau.css" />
+</head>
+<body>
+  <div class="app-workspace">
+    <!-- KHUNG 9:16 CHO TIKTOK LIVE / OBS (1080 x 1920) -->
+    <div class="stage-wrapper" id="stageWrapper">
+      <main class="stage-9x16" id="stage9x16">
+        <!-- SAN-KHAU -->
+
+        <header class="top-bar">
+          <div class="pill"><span class="live-dot" id="liveDot"></span><span id="liveStatusText"></span></div>
+          <div class="pill"><strong id="waitingCount">0</strong> người đang chờ</div>
+        </header>
+
+        <canvas id="effects"></canvas>
+
+        <footer class="hud">
+          <div class="speech">
+            <span class="speech-who" data-text="host"></span>
+            <p id="speechText"></p>
+          </div>
+          <div class="hud-row">
+            <ul class="how-to" id="howTo"></ul>
+            <div class="honor-board">
+              <h2 id="honorTitle"></h2>
+              <ol id="honorList"></ol>
+            </div>
+          </div>
+        </footer>
+
+        <div class="cards" id="cards" aria-live="polite"></div>
+        <div class="banner" id="banner"><span id="bannerTitle"></span></div>
+      </main>
+    </div>
+
+    <!-- BẢNG ĐIỀU KHIỂN (ẨN KHI ?obs=1) -->
+    <aside class="dock" id="dock">
+      <div class="dock-head"><h1>Điều khiển buổi live</h1><a href="/admin" target="_blank">Trang quản trị</a></div>
+
+      <!-- Chỉ người trực live thấy; khung hình phát đi không có phần này -->
+      <section class="attention-box" id="attention" role="alert" hidden>
+        <h2>Có người cần được hỏi han ngay</h2>
+        <p>Hãy trả lời riêng họ và chỉ tới người thân hoặc nơi hỗ trợ gần nhất.</p>
+        <div id="attentionList"></div>
+        <button class="btn" id="btnClearAttention">Đã trả lời</button>
+      </section>
+
+      <section>
+        <h2>Âm thanh</h2>
+        <button class="btn primary" id="btnUnlockAudio">Bật âm thanh và giọng đọc</button>
+        <div class="grid-3">
+          <button class="btn" id="btnToggleTts" aria-pressed="true">Giọng đọc</button>
+          <button class="btn" id="btnToggleMusic" aria-pressed="true">Nhạc nền</button>
+          <button class="btn" id="btnToggleSfx" aria-pressed="true">Hiệu ứng</button>
+        </div>
+        <label class="slider">Nhạc nền <output id="valMusicVol"></output><input type="range" id="sliderMusicVol" min="0" max="100" /></label>
+        <label class="slider">Giọng đọc <output id="valTtsVol"></output><input type="range" id="sliderTtsVol" min="0" max="100" /></label>
+        <label class="slider">Hiệu ứng <output id="valSfxVol"></output><input type="range" id="sliderSfxVol" min="0" max="100" /></label>
+        <label class="field">Giọng của <span data-text="host"></span> <select id="selectVoice"></select></label>
+        <p class="hint" id="ttsStatus"></p>
+      </section>
+
+      <section>
+        <h2>Phòng TikTok Live</h2>
+        <div class="row">
+          <input type="text" id="inputTikTokUser" placeholder="@tên_kênh hoặc link live" aria-label="Kênh TikTok" />
+          <button class="btn primary" id="btnConnectTikTok">Kết nối</button>
+        </div>
+        <p class="hint" id="connectHint">Kênh phải đang phát live thì mới kết nối được.</p>
+      </section>
+
+      <section>
+        <h2 id="announceTitle">Lời với cả phòng</h2>
+        <div class="grid-2" id="announceButtons"></div>
+      </section>
+
+      <section>
+        <h2>Thử như người xem</h2>
+        <input type="text" id="inputName" value="Ngọc Lan" aria-label="Tên người xem" />
+        <input type="text" id="inputComment" aria-label="Bình luận" />
+        <div class="grid-2">
+          <button class="btn primary" id="btnAsk">Gửi bình luận</button>
+          <button class="btn" id="btnLike">Thả 50 tim</button>
+          <button class="btn" id="btnFollow">Follow hoặc chia sẻ</button>
+          <button class="btn" data-coins="1">Quà 1 xu</button>
+          <button class="btn" data-coins="10">Quà 10 xu</button>
+          <button class="btn" data-coins="20">Quà 20 xu</button>
+          <button class="btn" data-coins="100">Quà 100 xu</button>
+        </div>
+        <p class="hint" id="askHint"></p>
+        <button class="btn" id="btnToggleAutoSim" aria-pressed="false">Giả lập đông người xem</button>
+      </section>
+
+      <section>
+        <h2>Vừa diễn ra</h2>
+        <div class="feed" id="eventFeed"></div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="/js/audio.js"></script>
+  <script src="/js/particles.js"></script>
+  <script type="module" src="/js/live.js"></script>
+</body>
+</html>

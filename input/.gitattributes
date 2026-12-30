@@ -1,0 +1,2 @@
+# Excel cần CRLF, giữ nguyên từng byte.
+*.csv -text

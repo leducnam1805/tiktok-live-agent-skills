@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị live</title>
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/400.css" />
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/600.css" />
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/700.css" />
+  <link rel="stylesheet" href="/phong/be-vietnam-pro/800.css" />
+  <link rel="stylesheet" href="/phong/noto-serif/700.css" />
+  <link rel="stylesheet" href="/phong/noto-serif/900.css" />
+  <style>
+    :root {
+      --bg: #120504;
+      --card: #210906;
+      --border: rgba(244, 193, 80, 0.38);
+      --gold: #f4c150;
+      --gold-light: #ffe694;
+      --text: #fff8eb;
+      --muted: #d6ba8a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #330c08 0%, #100302 80%);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      min-height: 100vh;
+      padding: 28px;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 24px;
+    }
+    .top-title {
+      font-family: 'Noto Serif', serif;
+      font-size: 26px;
+      color: var(--gold-light);
+    }
+    .top-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .top-links {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #6b140e 0%, #3d0906 100%);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn.gold {
+      background: linear-gradient(180deg, #f4c150 0%, #c48312 100%);
+      color: #1f0604;
+      border-color: #fff3b0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .card h2 {
+      font-size: 18px;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(244, 193, 80, 0.2);
+      padding-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #120403;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .field { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 14px; font-weight: 600; }
+    .field > select, .field > input, .field > .ends { grid-column: 1 / -1; }
+    .field output { color: var(--gold-light); }
+    input[type="range"] { padding: 0; accent-color: var(--gold); }
+    .ends { display: flex; justify-content: space-between; font-size: 13px; font-weight: 400; color: var(--muted); }
+    .check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .check input { width: 18px; height: 18px; accent-color: var(--gold); }
+    .voice-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14px; }
+    .voice-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; }
+    .voice-row .btn { padding: 7px 14px; }
+    .conn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+    .conn[data-kind="ok"] { border-color: #5fbf77; color: #a9ecb8; }
+    .conn[data-kind="bad"] { border-color: #ff7b61; background: #5c130a; color: #ffe1d8; }
+    .locked-list { display: flex; flex-direction: column; max-height: 420px; overflow-y: auto; }
+    .locked-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(244, 193, 80, 0.2); font-size: 14px; }
+    .locked-row > div { min-width: 0; overflow-wrap: anywhere; }
+    .locked-row a { color: var(--gold-light); font-weight: 700; }
+    .locked-row p { margin-top: 4px; color: var(--muted); }
+    .note { min-height: 20px; font-size: 13px; color: var(--muted); }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    pre {
+      background: #0b0202;
+      border: 1px solid rgba(244, 193, 80, 0.25);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #9ef0c0;
+      overflow-x: auto;
+      max-height: 280px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .top-bar { flex-wrap: wrap; gap: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div>
+        <div class="top-title">Quản trị: <span data-text="name"></span></div>
+        <div class="top-sub" id="statusBanner">Đang tải trạng thái...</div>
+      </div>
+      <div class="top-links">
+        <a class="btn" href="/?obs=1" target="_blank">Mở màn hình OBS</a>
+        <a class="btn gold" href="/" target="_blank">Mở màn hình live</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Phòng TikTok Live</h2>
+        <div class="row">
+          <input type="text" id="ttUser" placeholder="@tên_kênh đang phát live" aria-label="Kênh TikTok" />
+          <button class="btn gold" id="btnConn">Kết nối</button>
+          <button class="btn" id="btnDisc">Ngắt</button>
+        </div>
+        <p class="conn" id="connNote" role="status" data-kind="off"></p>
+        <h2 id="announceTitle">Lời với cả phòng</h2>
+        <div class="action-grid" id="announceButtons"></div>
+        <button class="btn" id="btnNewSession">Bắt đầu buổi mới</button>
+        <p style="font-size: 13px; color: var(--muted);">Buổi mới xóa bảng xếp hạng, những thứ vừa cho và thanh tim. Lịch sử live đã lưu không bị xóa.</p>
+      </section>
+
+      <section class="card">
+        <h2>Thử như người xem</h2>
+        <div class="row">
+          <input type="text" id="rpcUser" value="Ngọc Lan" aria-label="Tên người xem" />
+          <input type="text" id="rpcComment" aria-label="Bình luận" />
+        </div>
+        <div class="action-grid">
+          <button class="btn gold" data-rpc="live.comment">Gửi bình luận</button>
+          <button class="btn" data-rpc="live.like" data-params='{"count":50}'>Thả 50 tim</button>
+          <button class="btn" data-rpc="live.social">Follow hoặc chia sẻ</button>
+          <button class="btn" data-rpc="live.gift" data-params='{"coins":1,"giftName":"Quà thử"}'>Quà 1 xu</button>
+          <button class="btn" data-rpc="live.gift" data-params='{"coins":10,"giftName":"Quà thử"}'>Quà 10 xu</button>
+          <button class="btn" data-rpc="live.gift" data-params='{"coins":20,"giftName":"Quà thử"}'>Quà 20 xu</button>
+          <button class="btn" data-rpc="live.gift" data-params='{"coins":100,"giftName":"Quà thử"}'>Quà 100 xu</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Nick bị khóa <span id="lockedCount"></span></h2>
+        <p class="note">Ai nhập lời tục, chửi bới, thù ghét hay đe dọa thì bị khóa ngay: <span data-text="host"></span> không trả lời, không đọc bình luận của họ nữa, cho tới khi bạn mở khóa. Họ vẫn ở trong phòng live; muốn đuổi hẳn thì bấm vào tên họ trong ứng dụng TikTok rồi chọn Chặn.</p>
+        <div class="row">
+          <input type="text" id="lockName" placeholder="@tên_tài_khoản cần khóa" aria-label="Tài khoản cần khóa" />
+          <button class="btn" id="btnLock">Khóa</button>
+        </div>
+        <p class="note" id="lockNote" role="status"></p>
+        <div class="locked-list" id="lockedList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Giọng của <span data-text="host"></span></h2>
+        <label class="field">Giọng đọc <select id="ttsVoice"></select></label>
+        <label class="field">Nhịp đọc <output id="paceValue"></output>
+          <input type="range" id="ttsPace" min="80" max="110" />
+          <span class="ends"><span>Chậm, trầm</span><span>Nhanh, cao</span></span>
+        </label>
+        <label class="field">Âm lượng trên live <output id="volumeValue"></output>
+          <input type="range" id="ttsVolume" min="0" max="100" />
+        </label>
+        <div class="row">
+          <button class="btn gold" id="btnSaveVoice">Lưu và dùng cho live</button>
+          <button class="btn" id="btnResetVoice">Về giọng mặc định</button>
+        </div>
+        <p class="note" id="voiceNote" role="status"></p>
+        <label class="field">Câu nghe thử
+          <input type="text" id="ttsText" />
+        </label>
+        <div class="row">
+          <button class="btn" id="btnPreview">Nghe thử ở đây</button>
+          <button class="btn" id="btnSpeak">Cho đọc trên live</button>
+        </div>
+        <audio id="preview" controls style="width: 100%; height: 38px;"></audio>
+      </section>
+
+      <section class="card">
+        <h2>Giọng người xem</h2>
+        <p class="note">Tên rõ là nữ hay nam thì mỗi người được chọn ngẫu nhiên một giọng trong nhóm và giữ giọng đó cả buổi. Tên không rõ, như "Minh" hay tên shop, thì <span data-text="host"></span> đọc hộ.</p>
+        <label class="check"><input type="checkbox" id="viewerVoiceOn" /> Đọc bình luận bằng giọng theo tên</label>
+        <div class="voice-groups">
+          <div><b>Nữ</b><div id="voicesFemale"></div></div>
+          <div><b>Nam</b><div id="voicesMale"></div></div>
+        </div>
+        <p class="note" id="viewerVoiceNote" role="status"></p>
+        <h2>Phản hồi JSON-RPC</h2>
+        <pre id="rpcOutput">Chưa gửi lệnh nào.</pre>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const theme = await fetch('/api/theme').then((res) => res.json());
+    for (const node of document.querySelectorAll('[data-text]')) node.textContent = { name: theme.name, host: theme.host.name }[node.dataset.text];
+    $('rpcComment').value = theme.sample.comment;
+    $('ttsText').value = theme.sample.speech;
+    $('announceTitle').hidden = !theme.announcements.length;
+    $('announceButtons').replaceChildren(...theme.announcements.map(({ kind, label }) => {
+      const button = document.createElement('button');
+      button.className = 'btn';
+      button.textContent = label;
+      button.dataset.rpc = 'live.announce';
+      button.dataset.params = JSON.stringify({ kind });
+      return button;
+    }));
+
+    async function sendRpc(method, params = {}) {
+      const res = await fetch('/rpc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method, params })
+      });
+      const data = await res.json();
+      $('rpcOutput').textContent = JSON.stringify(data, null, 2);
+      refreshStatus();
+      return data;
+    }
+
+    for (const button of document.querySelectorAll('[data-rpc]')) {
+      button.onclick = () => {
+        const user = $('rpcUser').value.trim() || 'Minh';
+        sendRpc(button.dataset.rpc, {
+          user,
+          // Mỗi bình luận thử là một người khác, để không vướng giới hạn một lượt trong 10 phút.
+          uniqueId: button.dataset.rpc === 'live.comment' ? `thu.${Date.now()}` : `thu.${user}`,
+          comment: $('rpcComment').value,
+          ...JSON.parse(button.dataset.params || '{}')
+        });
+      };
+    }
+    const clock = (at) => new Date(at).toLocaleTimeString('vi-VN');
+    /** Một câu nói rõ live có đang nhận bình luận không, và cần làm gì. */
+    function describeConnection({ connected, connecting, username, lastError, connectedAt, droppedAt, endedAt }) {
+      if (connected) return ['ok', `Đã kết nối @${username}${connectedAt ? ` lúc ${clock(connectedAt)}` : ''}. Đang nhận bình luận.`];
+      if (droppedAt) {
+        const lost = `Mất kết nối @${username} từ ${clock(droppedAt)}, live không nhận được bình luận.`;
+        return ['bad', `${lost} ${connecting ? 'Đang tự nối lại.' : 'Đã thôi tự nối lại, hãy bấm Kết nối.'}`];
+      }
+      if (connecting) return ['off', `Đang nối @${username}, có thể mất khoảng 20 giây.`];
+      if (lastError) return ['bad', `Không kết nối được @${username}: ${lastError}`];
+      if (endedAt) return ['off', `Buổi live @${username} đã kết thúc lúc ${clock(endedAt)}.`];
+      return ['off', 'Chưa kết nối. Kênh phải đang phát live, rồi nhập tên kênh và bấm Kết nối.'];
+    }
+    function showConnection(kind, text) {
+      $('connNote').dataset.kind = kind;
+      if ($('connNote').textContent !== text) $('connNote').textContent = text;
+    }
+    $('btnConn').onclick = async () => {
+      const username = $('ttUser').value.trim();
+      if (!username) {
+        showConnection('bad', 'Hãy nhập tên kênh trước.');
+        return $('ttUser').focus();
+      }
+      $('btnConn').disabled = true;
+      showConnection('off', `Đang nối @${username.replace(/^@/, '')}, có thể mất khoảng 20 giây.`);
+      try {
+        await sendRpc('live.connect', { username });
+      } catch {
+        showConnection('bad', 'Server không trả lời. Hãy xem cửa sổ chạy server còn mở không.');
+      } finally {
+        $('btnConn').disabled = false;
+      }
+    };
+    $('btnDisc').onclick = () => sendRpc('live.disconnect');
+    $('btnNewSession').onclick = () => sendRpc('live.newSession');
+
+    // Giọng nhân vật chính: những gì vừa chỉnh nằm trong `draft`, bấm Lưu mới gửi đi.
+    let draft = {};
+    let voiceState = null;
+
+    function renderVoice() {
+      const { tts, settings } = voiceState;
+      const shown = { ttsVoice: tts.voice, ttsPace: tts.pace, ttsVolume: settings.ttsVolume ?? 0.95, ...draft };
+      const voices = [...new Set([...tts.voices, shown.ttsVoice])];
+      if ($('ttsVoice').options.length !== voices.length) {
+        $('ttsVoice').replaceChildren(...voices.map((voice) => new Option(voice === tts.defaultVoice ? `${voice} (mặc định)` : voice, voice)));
+      }
+      $('ttsVoice').value = shown.ttsVoice;
+      $('ttsPace').value = Math.round(shown.ttsPace * 100);
+      $('ttsVolume').value = Math.round(shown.ttsVolume * 100);
+      $('paceValue').textContent = `${$('ttsPace').value}%`;
+      $('volumeValue').textContent = `${$('ttsVolume').value}%`;
+      $('preview').volume = shown.ttsVolume;
+    }
+    function changeVoice(change) {
+      Object.assign(draft, change);
+      $('voiceNote').textContent = 'Chưa lưu. Bấm "Nghe thử ở đây" để nghe trước, ưng thì lưu.';
+      renderVoice();
+    }
+    $('ttsVoice').onchange = () => changeVoice({ ttsVoice: $('ttsVoice').value });
+    $('ttsPace').oninput = () => changeVoice({ ttsPace: $('ttsPace').value / 100 });
+    $('ttsVolume').oninput = () => changeVoice({ ttsVolume: $('ttsVolume').value / 100 });
+
+    async function saveVoice(settings, done) {
+      const data = await sendRpc('live.updateSettings', settings).catch((err) => ({ error: err }));
+      if (data.error) {
+        $('voiceNote').textContent = `Chưa lưu được: ${data.error.message}`;
+        return;
+      }
+      draft = {};
+      voiceState = data.result;
+      renderVoice();
+      $('voiceNote').textContent = done;
+    }
+    $('btnSaveVoice').onclick = () => saveVoice(draft, 'Đã lưu. Trang live dùng từ lượt kế tiếp, lần chạy sau vẫn giữ.');
+    $('btnResetVoice').onclick = () => saveVoice({ ttsVoice: voiceState.tts.defaultVoice, ttsPace: null }, 'Đã về giọng và nhịp mặc định.');
+
+    async function speak(broadcast) {
+      $('voiceNote').textContent = 'Đang tạo tiếng, câu mới mất vài giây.';
+      const { result } = await sendRpc('live.speak', {
+        text: $('ttsText').value.trim(), voice: $('ttsVoice').value, pace: $('ttsPace').value / 100, broadcast
+      }).catch((err) => ({ result: { error: err.message } }));
+      const draftNote = Object.keys(draft).length ? ' Giọng này chưa lưu.' : '';
+      $('voiceNote').textContent = result?.url ? `${broadcast ? 'Đã gửi sang trang live.' : 'Đang phát ở trang này.'}${draftNote}` : `Chưa đọc được: ${result?.error || 'server không trả lời'}`;
+      if (!result?.url || broadcast) return;
+      $('preview').src = result.url;
+      $('preview').play().catch(() => {});
+    }
+    $('btnPreview').onclick = () => speak(false);
+    $('btnSpeak').onclick = () => speak(true);
+
+    // Giọng người xem: đổi là lưu ngay. Giọng nhân vật chính đang dùng không nằm trong danh sách.
+    let viewerVoicesShown = '';
+    function renderViewerVoices({ tts, settings }) {
+      $('viewerVoiceOn').checked = settings.viewerVoiceOn;
+      const signature = JSON.stringify([tts.voices, tts.voice, settings.viewerVoicesOff]);
+      if (signature === viewerVoicesShown) return;
+      viewerVoicesShown = signature;
+      for (const [id, group] of [['voicesFemale', tts.groups.female], ['voicesMale', tts.groups.male]]) {
+        const voices = group.filter((voice) => tts.voices.includes(voice) && voice !== tts.voice && voice !== tts.defaultVoice);
+        $(id).replaceChildren(...voices.map((voice) => {
+          const row = document.createElement('div');
+          row.className = 'voice-row';
+          const label = document.createElement('label');
+          label.className = 'check';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.checked = !settings.viewerVoicesOff.includes(voice);
+          box.onchange = () => saveViewerVoice({
+            viewerVoicesOff: box.checked ? settings.viewerVoicesOff.filter((item) => item !== voice) : [...settings.viewerVoicesOff, voice]
+          });
+          label.append(box, voice);
+          const listen = document.createElement('button');
+          listen.className = 'btn';
+          listen.textContent = 'Nghe';
+          listen.setAttribute('aria-label', `Nghe thử giọng ${voice}`);
+          listen.onclick = () => listenTo(voice);
+          row.append(label, listen);
+          return row;
+        }));
+        if (!voices.length) $(id).textContent = 'Chưa có giọng nào.';
+      }
+    }
+    async function saveViewerVoice(settings) {
+      const data = await sendRpc('live.updateSettings', settings).catch((err) => ({ error: err }));
+      if (data.result) renderViewerVoices(data.result);
+      $('viewerVoiceNote').textContent = data.error ? `Chưa lưu được: ${data.error.message}` : 'Đã lưu, dùng cho người xem kế tiếp.';
+    }
+    $('viewerVoiceOn').onchange = () => saveViewerVoice({ viewerVoiceOn: $('viewerVoiceOn').checked });
+    async function listenTo(voice) {
+      $('viewerVoiceNote').textContent = 'Đang tạo tiếng, câu mới mất vài giây.';
+      const { result } = await sendRpc('live.speak', { text: $('rpcComment').value, voice, pace: 1, broadcast: false })
+        .catch((err) => ({ result: { error: err.message } }));
+      $('viewerVoiceNote').textContent = result?.url ? 'Đang phát ở trang này.' : `Chưa đọc được: ${result?.error || 'server không trả lời'}`;
+      if (!result?.url) return;
+      $('preview').src = result.url;
+      $('preview').play().catch(() => {});
+    }
+
+    // Nick bị khóa. Tên và bình luận là lời người lạ gõ, nên chỉ đưa vào trang bằng textContent.
+    let lockedShown = '';
+    async function lockRpc(method, params = {}) {
+      const res = await fetch('/rpc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method, params })
+      });
+      const { result, error } = await res.json();
+      if (error) throw new Error(error.message);
+      renderLocked(result);
+    }
+    function renderLocked(users) {
+      const signature = JSON.stringify(users);
+      if (signature === lockedShown) return;
+      lockedShown = signature;
+      $('lockedCount').textContent = users.length ? `(${users.length})` : '';
+      if (!users.length) $('lockedList').textContent = 'Chưa có ai bị khóa.';
+      else $('lockedList').replaceChildren(...users.map((user) => {
+        const row = document.createElement('div');
+        row.className = 'locked-row';
+        const info = document.createElement('div');
+        const link = document.createElement('a');
+        link.href = `https://www.tiktok.com/@${encodeURIComponent(user.uniqueId)}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = `@${user.uniqueId}`;
+        const why = document.createElement('p');
+        why.textContent = `${user.reason}, ${new Date(user.lockedAt).toLocaleString('vi-VN')}${user.comment ? `: "${user.comment}"` : ''}`;
+        info.append(link, user.name ? ` ${user.name}` : '', why);
+        const open = document.createElement('button');
+        open.className = 'btn';
+        open.textContent = 'Mở khóa';
+        open.setAttribute('aria-label', `Mở khóa @${user.uniqueId}`);
+        open.onclick = () => changeLock('live.unlockUser', user.uniqueId, `Đã mở khóa @${user.uniqueId}.`);
+        row.append(info, open);
+        return row;
+      }));
+    }
+    async function changeLock(method, uniqueId, done) {
+      try {
+        await lockRpc(method, { uniqueId });
+        $('lockNote').textContent = done;
+        return true;
+      } catch (err) {
+        $('lockNote').textContent = `Chưa làm được: ${err.message}`;
+        return false;
+      }
+    }
+    $('btnLock').onclick = async () => {
+      const name = $('lockName').value.trim();
+      if (!name) return $('lockName').focus();
+      if (await changeLock('live.lockUser', name, `Đã khóa ${name}.`)) $('lockName').value = '';
+    };
+
+    async function refreshStatus() {
+      lockRpc('live.blockedUsers').catch(() => {});
+      const st = await fetch('/api/state').then((res) => res.json()).catch(() => null);
+      if (!st) {
+        showConnection('bad', 'Server không trả lời. Hãy xem cửa sổ chạy server còn mở không.');
+        document.title = '⚠ Server không trả lời';
+        return;
+      }
+      const [kind, text] = describeConnection(st.tiktok);
+      showConnection(kind, text);
+      // Người trực live hay mở tab khác, nên tên tab cũng báo.
+      document.title = kind === 'bad' ? '⚠ Mất kết nối TikTok' : `Quản trị: ${theme.name}`;
+      if (!$('ttUser').value && document.activeElement !== $('ttUser') && st.tiktok.username) $('ttUser').value = `@${st.tiktok.username}`;
+      $('statusBanner').textContent = [
+        st.tiktok.connected ? `Đang live @${st.tiktok.username}`
+          : st.tiktok.connecting ? `Đang nối @${st.tiktok.username}, chưa nhận được bình luận` : 'Chưa kết nối phòng live',
+        `${st.given} ${theme.nouns.item} đã cho`,
+        `tim ${st.likes}/${st.likeGoal}`,
+        `giọng đọc ${st.tts.ready ? 'sẵn sàng' : st.tts.status}`
+      ].join(' · ');
+      voiceState = st;
+      renderVoice();
+      renderViewerVoices(st);
+    }
+    refreshStatus();
+    setInterval(refreshStatus, 4000);
+  </script>
+</body>
+</html>

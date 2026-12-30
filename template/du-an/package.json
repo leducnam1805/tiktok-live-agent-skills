@@ -1,0 +1,20 @@
+{
+  "name": "mau",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live mẫu: xin lời chúc",
+  "main": "khung/server.cjs",
+  "scripts": {
+    "start": "bun run khung/server.cjs",
+    "dev": "bun --watch khung/server.cjs",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^6.0.1",
+    "@fontsource/charm": "^6.0.1",
+    "@fontsource/noto-serif": "^6.0.1",
+    "express": "^4.19.2",
+    "tiktok-live-connector": "^2.1.0",
+    "ws": "^8.18.0"
+  }
+}
