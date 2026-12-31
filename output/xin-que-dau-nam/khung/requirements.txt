@@ -1,0 +1,2 @@
+# Giọng đọc cho tts_worker.py. numpy, scipy, onnxruntime đi kèm zerotts.
+zerotts==0.3.0

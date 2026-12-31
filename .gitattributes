@@ -1,2 +1,5 @@
 # Giữ nguyên từng byte: công cụ cập nhật khung so sánh file theo nội dung, Excel cần CRLF.
 * -text
+
+# Video demo vượt giới hạn 100 MB mỗi file của GitHub nên lưu bằng Git LFS.
+*.mp4 filter=lfs diff=lfs merge=lfs -text
