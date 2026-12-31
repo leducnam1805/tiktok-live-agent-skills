@@ -209,6 +209,7 @@ function countLikes(name, count, everyMs) {
 
 /** Báo ngay khi quà tới. Lượt của họ có thể còn phải chờ người trước, hoặc chờ hết chuỗi quà. */
 function showGift({ key, user, uniqueId, avatar, giftName, coins, anonymous = isPrivate(user, uniqueId) }) {
+  if (!theme.acceptGifts) return;
   broadcast('live.giftReceived', {
     key, viewer: viewerTag(userKey(nameOf(user), uniqueId)), ...shownAs({ anonymous }, nameOf(user || uniqueId), avatar), gift: giftLabel(giftName), coins, tier: giftTier(coins)
   });
@@ -599,6 +600,7 @@ function recordSpoken({ id, kind, user, text, result, ago }) {
 
 /** Quà dùng điều mong gần nhất của người tặng; chưa nói thì chủ đề tự chọn. */
 function giveForGift({ user, uniqueId, avatar, giftName, comment, live = false, shown = false, ...rest }) {
+  if (!theme.acceptGifts) return null;
   const coins = Math.max(1, Number(rest.coins) || 1);
   const { wish = null, distress = null } = comment ? understandComment(String(comment)) : {};
   const hiding = !comment ? null : wish?.anonymous ? wish : theme.hidesViewer(String(comment), { distress: Boolean(distress) });

@@ -69,9 +69,9 @@ describe('nạp chủ đề', () => {
 
 describe('mục tùy chọn về điểm, cánh hoa và tên', () => {
   it('không khai báo thì giữ như trước', () => {
-    const { showScores, giftPetals, maxCards, hideName, ...rest } = theme;
+    const { showScores, giftPetals, acceptGifts, maxCards, hideName, ...rest } = theme;
     const plain = defineTheme('moi', rest);
-    expect([plain.showScores, plain.giftPetals, plain.maxCards, plain.hideName('Lan 12A3')]).toEqual([true, true, 3, false]);
+    expect([plain.showScores, plain.giftPetals, plain.acceptGifts, plain.maxCards, plain.hideName('Lan 12A3')]).toEqual([true, true, true, 3, false]);
   });
 });
 

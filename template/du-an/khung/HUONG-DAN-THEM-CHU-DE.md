@@ -71,6 +71,7 @@ Muốn thêm trường riêng cũng được, khung chuyển nguyên `wish` sang
 | `howTo` | Các dòng hướng dẫn dưới màn hình: `[{ on, does, likeBar }]` |
 | `showScores` | `false` thì màn hình live không hiện số xu, điểm và bảng xếp hạng. Mặc định `true` |
 | `maxCards` | Số thẻ báo (quà, tim, lời đã nghe) hiện cùng lúc ở mép trên. Mặc định 3; ba thẻ quà cao tới y 570, mặt nhân vật ở đó thì đặt 2 |
+| `acceptGifts` | `false` thì bỏ qua mọi quà: không hiện, không đọc, không tạo lượt, không cảm ơn. Mặc định `true` |
 | `giftPetals` | `false` thì quà tới không đánh trống, không thả cánh hoa ngay, vì lúc đó chưa biết người tặng có chuyện buồn không. Mặc định `true` |
 | `hideName(raw)` | Trả về `true` khi tên người xem lộ thông tin riêng; khung thay bằng `unnamedViewer` ở mọi chỗ hiện và đọc |
 | `simViewers` | Người xem giả lập: `[{ user, uniqueId, comment }]` |

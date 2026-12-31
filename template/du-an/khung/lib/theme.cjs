@@ -48,6 +48,7 @@ function defineTheme(id, theme) {
     howTo: [],
     showScores: true,     // false: không hiện số xu, điểm và bảng xếp hạng
     maxCards: 3,         // số thẻ báo hiện cùng lúc ở mép trên; ít hơn thì đỡ che nhân vật
+    acceptGifts: true,    // false: bỏ qua mọi quà (không hiện, không đọc, không tạo lượt)
     giftPetals: true,     // false: quà tới không thả cánh hoa ngay, vì chưa biết người tặng có chuyện buồn không
     hideName: () => false, // tên người xem có thông tin riêng thì thay bằng unnamedViewer
     simViewers: [{ user: 'Ngọc Anh', uniqueId: 'sim.ngocanh', comment: theme.sample.comment }],
