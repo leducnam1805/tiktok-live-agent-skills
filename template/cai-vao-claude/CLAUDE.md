@@ -25,4 +25,6 @@ File trên đĩa thắng trí nhớ. Nhớ một đằng, file ghi một nẻo t
 - Điều có thật phải có nguồn; không có thì ghi là chưa chắc.
 - Mỗi lần làm một live. Không sửa live khác, không sửa `Ong-Do-Xin-Chu`, không sửa `khung/` trong `output/`.
 - Không tắt phép thử, không sửa công cụ kiểm tra để hết lỗi.
+- Đang mở OBS hay TikTok LIVE Studio là có thể đang phát: đừng chạy phép thử, chụp màn hình hàng loạt hay việc nặng, vì giọng đọc sẽ chậm. Hỏi người dùng hoặc để sau buổi live.
+- Hook chặn hoặc trả lại lỗi thì làm theo lời nó ghi, không tìm đường vòng.
 - Không tự phát live, không tự kết nối kênh TikTok, không đưa tên hay bình luận người xem ra ngoài `data/`.

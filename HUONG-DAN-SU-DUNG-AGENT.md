@@ -73,6 +73,15 @@ Claude chỉ nhớ được một lượng chữ trong mỗi cuộc trò chuyệ
 
 Các cách này giảm sai chứ không hết sai. Trước khi phát vẫn phải đọc báo cáo và tự chạy thử.
 
+## Hai chốt chặn tự động
+
+Khi bạn mở Claude Code ở thư mục này, máy tự làm hai việc, Claude không bỏ qua được bằng cách quên:
+
+- **Chặn sửa nhầm:** Claude không ghi được vào `Ong-Do-Xin-Chu` và phần `khung` của từng live. Muốn sửa `Ong-Do-Xin-Chu` thì mở Claude Code ở chính thư mục đó.
+- **Kiểm tra trước khi báo xong:** live nào vừa sửa thì máy chạy phép thử. Có lỗi thì Claude phải sửa hoặc nói rõ còn lỗi gì. Câu trả lời có thể chậm thêm khoảng nửa phút.
+
+Đang mở OBS hoặc TikTok LIVE Studio thì máy không chạy phép thử, để giọng đọc không bị chậm. Khi đó Claude sẽ nói là chưa thử.
+
 ## Sửa một live
 
 Nói càng cụ thể càng tốt: chép **nguyên văn** bình luận của người xem, hoặc gửi ảnh chụp màn hình.

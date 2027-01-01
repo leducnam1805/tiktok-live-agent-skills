@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "bun", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/chan-sua.mjs"], "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bun", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/kiem-truoc-khi-xong.mjs"], "timeout": 300, "statusMessage": "Đang kiểm tra live vừa sửa" }
+        ]
+      }
+    ]
+  }
+}

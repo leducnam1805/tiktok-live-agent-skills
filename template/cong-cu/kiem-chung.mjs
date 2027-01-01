@@ -152,14 +152,14 @@ async function openLink({ url, quote }) {
 function runTests(id) {
   const project = path.join(ROOT, 'output', id);
   if (!existsSync(path.join(project, 'package.json'))) throw new Error(`Chưa có output/${id}`);
-  const { status, stdout, stderr, error } = spawnSync('bun', ['test'], { cwd: project, encoding: 'utf8', timeout: 600000 });
+  const { status, stdout, stderr, error } = spawnSync('bun', ['test', '--timeout', '30000'], { cwd: project, encoding: 'utf8', timeout: 600000 });
   if (error) throw error;
   const log = `${stdout}${stderr}`.replace(/\x1b\[[\d;]*m/g, '');
   const pass = log.match(/(\d+) pass/)?.[1] ?? 0;
   const fail = log.match(/(\d+) fail/)?.[1] ?? 0;
   const file = path.join(project, 'docs', 'KET-QUA-KIEM-TRA.txt');
   mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, `Lệnh: bun test\nLúc: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} (giờ Việt Nam)\nMã thoát: ${status}\nĐạt: ${pass}, hỏng: ${fail}\n\n${log}`);
+  writeFileSync(file, `Lệnh: bun test --timeout 30000\nLúc: ${new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} (giờ Việt Nam)\nMã thoát: ${status}\nĐạt: ${pass}, hỏng: ${fail}\n\n${log}`);
   console.log(`bun test: ${pass} đạt, ${fail} hỏng, mã thoát ${status}. Nguyên văn: output/${id}/docs/KET-QUA-KIEM-TRA.txt`);
   return status === 0;
 }

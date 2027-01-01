@@ -5,7 +5,7 @@ Nói ý tưởng ở `input/`, dùng khuôn ở `template/`, nhận một live �
 | Thư mục | Chứa gì |
 | :--- | :--- |
 | `input/` | Thứ đưa vào: tìm hiểu và hỏi đáp từng chủ đề (`y-tuong/`), kịch bản (`kich-ban/`), danh sách Excel và CSV (`danh-sach/`) |
-| `template/` | Khuôn: dự án mẫu (`du-an/`), công cụ (`cong-cu/`), prompt tạo input (`prompt/`), bản cài skill (`cai-vao-claude/`) |
+| `template/` | Khuôn: dự án mẫu (`du-an/`), công cụ (`cong-cu/`), bài chấm skill (`danh-gia/`), prompt tạo input (`prompt/`), bản cài skill (`cai-vao-claude/`) |
 | `output/` | Mỗi live một dự án đầy đủ, ví dụ `output/bien-so/` |
 | `.claude/` | Skill và agent cho Claude Code |
 
@@ -81,6 +81,37 @@ Agent là người phụ, làm một việc rồi báo lại. Skill tự gọi c
 ## Bài học từ live thật
 
 [BAI-HOC-LIVE.md](BAI-HOC-LIVE.md) ghi người xem thật cư xử ra sao, phần nào đáng làm trước, và khung còn thiếu gì so với bản ông đồ riêng. Skill và agent đều đọc file này. Có số liệu mới thì sửa ở đó, không phải sửa từng skill.
+
+## Hook: chốt chặn do máy chạy
+
+Hook là đoạn mã Claude Code tự gọi, nên không phụ thuộc vào việc Claude có nhớ lời dặn hay không. Chỉ có hiệu lực khi mở Claude Code ở thư mục này; phiên mở ở `Ong-Do-Xin-Chu` không bị ảnh hưởng. Mã nằm ở `cai-vao-claude/hooks/`, khai báo ở `cai-vao-claude/settings.json`.
+
+| Hook | Lúc nào | Làm gì |
+| :--- | :--- | :--- |
+| `chan-sua.mjs` | Trước khi Claude ghi file hoặc chạy lệnh | Chặn ghi vào `Ong-Do-Xin-Chu` và `output/<mã-live>/khung/`. Đọc và chép ra thì vẫn được |
+| `kiem-truoc-khi-xong.mjs` | Trước khi Claude kết thúc câu trả lời | Live có file chưa lưu vào git thì soát hồ sơ, chạy phép thử nếu code đã đổi. Có lỗi thì trả lại cho Claude |
+
+- Đang mở OBS hoặc TikTok LIVE Studio thì hook không chạy phép thử, chỉ bắt Claude nói rõ là chưa thử.
+- Cùng một lỗi chỉ trả lại một lần, mỗi lượt tối đa ba lần. Vì vậy Claude vẫn có thể dừng khi còn lỗi, nhưng phải nói ra.
+- Hook chặn lệnh nhận ra các cách ghi file thường gặp, không phải mọi cách. File đã commit thì hook thứ hai không soát nữa.
+- Muốn tắt tạm: thêm `"disableAllHooks": true` vào `.claude/settings.local.json`.
+
+## Chấm bộ skill (eval)
+
+Sửa skill xong thì chạy để biết bản mới tốt hơn hay tệ đi. Claude làm năm bài có sẵn đáp án trong một bản sao tạm, máy chấm rồi so với lần trước.
+
+```powershell
+bun template\danh-gia\danh-gia.mjs --danh-sach        # xem có bài gì, không tốn hạn mức
+bun template\danh-gia\danh-gia.mjs                    # cả bộ
+bun template\danh-gia\danh-gia.mjs viet-spec          # một bài
+bun template\danh-gia\danh-gia.mjs --ban main         # chấm bản skill ở nhánh main để so
+```
+
+- **Tốn hạn mức Claude thật.** Cả bộ hết khoảng 5 phút và lượng dùng tương đương 0,84 USD theo giá API (đo ngày 01/01/2027, model Sonnet). Đừng chạy lúc đang phát live.
+- **Đạt hết chưa có nghĩa là bản mới hay hơn.** Lần đầu đạt 28/28, và bản skill cũ (`141ee45`) cũng đạt đủ ở hai bài chạy lại. Hiện bộ này giỏi báo "có gì bị hỏng", chưa đủ khó để phân biệt hai bản đều tốt.
+- Claude làm mỗi lần một khác. Một bài tụt một điều chưa chắc là skill tệ đi: chạy lại bài đó với `--lan 3` rồi hãy kết luận.
+- Bộ này mới chấm các bước nhỏ: soát hỏi đáp, viết spec, làm tiếp việc dở, sửa cách hiểu bình luận. Chưa chấm việc dựng trọn một live, hình ảnh, giọng đọc, hay lời văn hay dở.
+- Claude mắc lỗi mới thì thêm một bài dựng lại đúng lỗi đó vào `danh-gia/bai-thi.mjs`. Kết quả các lần nằm ở `danh-gia/ket-qua.jsonl`.
 
 ## Chặn Claude bịa thông tin
 
