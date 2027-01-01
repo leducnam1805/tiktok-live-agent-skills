@@ -10,6 +10,8 @@ Yêu cầu: $ARGUMENTS
 
 Bạn là người điều phối: gọi đúng skill, đúng agent, đúng thứ tự, kiểm tra kết quả từng bước rồi mới sang bước sau. Phần việc của skill hay agent nào thì để nó làm. Nói với người dùng bằng tiếng Việt, câu ngắn, ít thuật ngữ.
 
+**Lần nào gọi skill này cũng bắt đầu bằng** `bun template/cong-cu/kiem-chung.mjs <mã-live>` và `TRANG-THAI.md` nếu đã có. Làm theo file, không theo trí nhớ.
+
 ## Hai chế độ
 
 | | Hỏi (mặc định) | Tự động |
@@ -47,7 +49,8 @@ Chế độ tự động thì thêm chữ `tự động` vào đầu tham số k
 
 - **Bước 5, 6:** sửa kịch bản theo rủi ro cao và vừa. Còn rủi ro cao thì rà lại; sau hai lần vẫn còn thì bỏ phần gây rủi ro đó.
 - **Bước 7, chế độ hỏi:** cho xem ý chính, một lượt mẫu, điểm cần chọn kèm đề xuất, rủi ro còn lại. **Dừng tới khi họ đồng ý.** Chế độ tự động: mục **Cần duyệt** lấy đề xuất, trừ khi trái với spec.
-- **Bước 9:** sửa lỗi nó tìm ra, chạy lại đúng phép thử liên quan rồi giao kiểm tra lại. Tối đa ba vòng; lỗi nào còn thì ghi lên đầu báo cáo, không giấu và không gọi là xong.
+- **Bước 8:** `tao-live-chu-de` chạy riêng, không thấy cuộc trò chuyện này. Trước khi gọi, ghi lời người dùng dặn vào `TRANG-THAI.md`. Nó trả về câu cần quyết thì hỏi người dùng, hoặc tự chọn nếu đang tự động, ghi lại rồi gọi tiếp.
+- **Bước 9:** chép đủ lỗi `kiem-tra-live` tìm ra vào `input/y-tuong/<mã-live>/LOI-VONG-<số>.md`, rồi gọi `tao-live-chu-de` với tham số `sửa lỗi <mã-live>`. Đừng tự sửa code ở đây, vì sửa lỗi làm đầy cuộc trò chuyện nhanh nhất. Sửa xong thì giao kiểm tra lại. Tối đa ba vòng tìm lỗi. **Sau lần sửa cuối, giao soát riêng những lỗi vừa sửa,** không tìm lỗi mới: hai live trước đã bàn giao với lần sửa cuối chưa ai soát. Lỗi nào còn thì ghi lên đầu báo cáo, không giấu và không gọi là xong.
 
 ## Học từ live đã phát
 
@@ -68,13 +71,28 @@ Chế độ: hỏi | tự động
 
 | # | Bước | Trạng thái | Kết quả hoặc ghi chú | Lúc |
 | :--- | :--- | :--- | :--- | :--- |
+
+## Nhớ khi làm tiếp
+
+- Người dùng dặn: chép nguyên văn từng lời dặn có ảnh hưởng tới live.
+- Đã chọn: điều đã quyết mà chưa nằm trong file nào khác, và vì sao.
+- Đang dở: đang sửa file nào, còn lại gì, lệnh vừa lỗi.
 ```
+
+Mục **Nhớ khi làm tiếp** dài tối đa 20 dòng. Cập nhật ngay khi người dùng dặn điều mới, và trước mỗi việc dài. Xong việc nào thì xóa dòng "Đang dở" của việc đó.
 
 Trạng thái là `Chưa làm`, `Đang làm`, `Chờ người dùng`, `Xong`, `Lỗi`. Chỉ ghi `Xong` sau khi mở file kết quả ra xem.
 
 **Bắt đầu lần nào cũng xem file này trước.** Tham số có thể là mã live, hoặc chỉ là "chạy tiếp": khi đó tìm các file trạng thái còn dở, có một cái thì chạy tiếp, có nhiều thì hỏi chọn cái nào. Bước `Xong` mà file kết quả vẫn còn thì bỏ qua. Bước `Đang làm` thì xem đã có gì rồi làm nốt, không làm lại từ đầu. Chủ đề đã `Xong` hết thì không tạo lại: chỉ sang `/sua-chu-de`.
 
-Cuộc trò chuyện dài có thể bị rút gọn. Không chắc đang ở đâu thì đọc lại file trạng thái và skill này rồi làm tiếp.
+## Giữ cuộc trò chuyện gọn
+
+Làm một live từ đầu tới cuối rất dài. Cuộc trò chuyện đầy thì Claude Code tự rút gọn, chi tiết cũ có thể mất, nên mọi điều cần nhớ phải nằm trong file.
+
+- **Bạn điều phối, không đọc hết.** Agent đọc file dài; bạn chỉ xem phần đầu, mục cần quyết và kết quả `kiem-chung.mjs`.
+- **Lời giao cho agent** gồm: mã live, đường dẫn file cần đọc, việc cần làm, file được ghi. Không chép nội dung file hay cả lịch sử trò chuyện. Agent không biết những gì người dùng vừa dặn, nên chép lời dặn có liên quan.
+- **Báo cáo của agent** dài thì ghi phần cần giữ vào file rồi mới làm tiếp.
+- **Chỗ nên sang phiên mới:** sau bước 7, trước khi dựng. Chế độ hỏi thì lúc xin duyệt kịch bản, gợi ý người dùng: duyệt xong mở phiên mới rồi gõ `/dieu-phoi-live <mã-live>`; muốn làm luôn ở đây cũng được. Họ duyệt thì ghi vào bước 7 trước. Chế độ tự động thì cứ làm tiếp, không dừng để hỏi.
 
 ## Không tin lời kể, tin file và kết quả lệnh
 
@@ -82,6 +100,7 @@ Agent có thể nói "đã xong", "đã kiểm tra" mà chưa làm. Trước khi
 
 - Sau bước 1, 4, 5: chạy `bun template/cong-cu/kiem-chung.mjs <mã-live>` ở thư mục gốc. Còn lỗi thì bước đó chưa xong.
 - Bước 8 và 9: chạy `bun template/cong-cu/kiem-chung.mjs <mã-live> --chay`, đọc `docs/KET-QUA-KIEM-TRA.txt`. Số đạt, hỏng trong báo cáo phải chép từ file này.
+- Trước khi sang bước mới, dòng **Tiếp theo** của `kiem-chung.mjs` phải đúng là bước đó.
 - Agent nói đã chụp màn hình thì mở ảnh ra xem.
 - Không sửa công cụ, bảng nguồn hay phép thử chỉ để hết lỗi.
 

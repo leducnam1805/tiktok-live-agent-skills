@@ -1,6 +1,6 @@
 /**
  * Đối chiếu hồ sơ của một live bằng máy, để không phải tin lời AI kể. Chạy ở đâu cũng được:
- *   bun template/cong-cu/kiem-chung.mjs <mã-live>            # bảng nguồn, hỏi đáp, spec, kịch bản có khớp nhau không
+ *   bun template/cong-cu/kiem-chung.mjs <mã-live>            # bảng nguồn, hỏi đáp, spec, kịch bản, trạng thái có khớp nhau không
  *   bun template/cong-cu/kiem-chung.mjs <mã-live> --mo-link  # mở lại từng link, tìm đúng câu đã trích
  *   bun template/cong-cu/kiem-chung.mjs <mã-live> --chay     # chạy bun test, lưu nguyên kết quả vào docs/ của live
  * Có lỗi thì thoát với mã 1. Câu trích có trên trang chưa chắc là ý đúng; việc đó người soát phải tự đọc.
@@ -97,6 +97,28 @@ export function checkReferences(name, text, { facts, questions }) {
   return { errors: [...new Set(errors)], used };
 }
 
+const STEPS = ['Chưa làm', 'Đang làm', 'Chờ người dùng', 'Xong', 'Lỗi'];
+/**
+ * Bước ghi Xong thì phải có kết quả thật trên đĩa. Dùng để biết làm tiếp từ đâu khi không còn nhớ.
+ * @param {Record<number, string>} missing bước -> điều còn thiếu; bước nào đủ thì không có mặt
+ */
+export function checkStatus(text, missing = {}) {
+  const errors = [];
+  const steps = readTable(text, ['#', 'Bước', 'Trạng thái'])
+    .map((row) => ({ id: Number(plain(row['#'])), name: plain(row['Bước']), status: plain(row['Trạng thái']) }));
+  if (!steps.length) return { errors: ['TRANG-THAI.md: không thấy bảng (#, Bước, Trạng thái)'], next: null };
+  const redo = (step) => step.status === 'Xong' && missing[step.id];
+  for (const step of steps) {
+    if (!STEPS.includes(step.status)) errors.push(`TRANG-THAI.md: bước ${step.id} ghi "${step.status}", không có trong ${STEPS.join(', ')}`);
+    if (redo(step)) errors.push(`TRANG-THAI.md: bước ${step.id} (${step.name}) ghi Xong nhưng ${missing[step.id]}`);
+  }
+  const next = steps.find((step) => step.status !== 'Xong' || redo(step)) ?? null;
+  for (const step of next ? steps.slice(steps.indexOf(next) + 1) : []) {
+    if (step.status === 'Xong') errors.push(`TRANG-THAI.md: bước ${step.id} ghi Xong khi bước ${next.id} chưa xong`);
+  }
+  return { errors, next };
+}
+
 const ACCENT = { grave: '\u0300', acute: '\u0301', circ: '\u0302', tilde: '\u0303', uml: '\u0308' };
 /** Chỉ giữ chữ và số, để thẻ HTML, dấu câu và khoảng trắng không làm lệch khi so. */
 export const lettersOf = (html) => html
@@ -184,6 +206,26 @@ async function main([id, ...flags]) {
     errors.push(...checked.errors);
     console.log(`Kịch bản: đã soát ${script}, dẫn ${checked.used.size} ý của bảng nguồn.`);
   } else console.log(`Kịch bản: chưa có KICH-BAN-${id.toUpperCase()}.md.`);
+
+  const status = read(path.join(dir, 'TRANG-THAI.md'));
+  if (status !== null) {
+    const output = path.join(ROOT, 'output', id);
+    const tests = read(path.join(output, 'docs', 'KET-QUA-KIEM-TRA.txt'));
+    const missing = {};
+    if (!count('Đã xác minh')) missing[1] = 'bảng nguồn chưa có ý nào Đã xác minh';
+    if (!asked) missing[2] = 'chưa có HOI-DAP.md';
+    else if (asked.open.length) missing[2] = `còn ${asked.open.length} câu mở`;
+    if (spec === null) missing[4] = 'chưa có INPUT-SPEC.md';
+    if (!script) missing[5] = 'chưa có kịch bản';
+    if (!existsSync(path.join(output, 'chu-de', 'chu-de.cjs'))) missing[8] = `chưa có output/${id}`;
+    else if (tests !== null && !/^Mã thoát: 0\s*$/m.test(tests)) missing[8] = 'lần chạy phép thử gần nhất có lỗi, xem docs/KET-QUA-KIEM-TRA.txt';
+    if (!existsSync(path.join(output, 'docs', 'BAO-CAO.md'))) missing[10] = 'chưa có docs/BAO-CAO.md';
+    const checked = checkStatus(status, missing);
+    errors.push(...checked.errors);
+    console.log(checked.next ? `Tiếp theo: bước ${checked.next.id}, ${checked.next.name} (${checked.next.status}).` : 'Tiếp theo: mọi bước đã xong.');
+    // File kết quả không đưa lên git, nên máy mới tải về thì chưa có; đó không phải là lỗi.
+    if (!missing[8] && tests === null) console.log('Nhắc: chưa có kết quả phép thử trên máy này. Chạy lại với --chay.');
+  } else console.log('Trạng thái: chưa có TRANG-THAI.md.');
 
   console.log(errors.length ? `\n${errors.length} lỗi:\n- ${errors.join('\n- ')}` : '\nKhông thấy chỗ nào lệch.');
   return !errors.length;

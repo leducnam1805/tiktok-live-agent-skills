@@ -1,14 +1,19 @@
 ---
 name: tao-live-chu-de
 description: Dựng một live TikTok thành dự án chạy được trong output/, từ input spec và kịch bản đã duyệt. Là bước dựng của dieu-phoi-live; cũng dùng khi sửa lớn một live đang có. Mới chỉ có tên chủ đề thì dùng dieu-phoi-live.
-argument-hint: "<mã-live>"
+argument-hint: "[sửa lỗi] <mã-live>"
+context: fork
+agent: general-purpose
+background: false
 ---
 
 # Tạo live chủ đề mới
 
 Kết quả là một dự án đầy đủ trong `output/<mã-live>/`: có khung, thư viện cần cài, nội dung, hình, kịch bản và dữ liệu riêng. Người dùng chạy ngay ở đó hoặc chép cả thư mục ra ngoài đều được. Khung đã lo kết nối TikTok, hàng chờ, giọng đọc, quà, khóa nick và lưu lịch sử. Chủ đề người dùng muốn làm: $ARGUMENTS
 
-Trả lời người dùng bằng tiếng Việt, câu ngắn, ít thuật ngữ.
+Skill này chạy riêng, **không thấy cuộc trò chuyện và không hỏi người dùng được**. Mọi điều cần biết nằm trong file: spec, kịch bản, và mục **Nhớ khi làm tiếp** của `TRANG-THAI.md`. Gặp điều chỉ người dùng quyết được thì làm hết phần không phụ thuộc vào nó, rồi trả về câu hỏi kèm đề xuất. Viết tiếng Việt, câu ngắn, ít thuật ngữ.
+
+**Tham số có chữ "sửa lỗi":** live đã có, đừng dựng lại. Đọc `LOI-VONG-<số>.md` mới nhất trong `input/y-tuong/<mã-live>/`, viết phép thử cho từng lỗi, sửa, đánh dấu lỗi đã sửa trong file đó, rồi làm Bước 3 và Bước 4.
 
 ## Ba thư mục ngoài cùng
 
@@ -23,14 +28,16 @@ File mới phải nằm trong một trong ba thư mục này, không đặt thê
 ## Giới hạn
 
 - Chỉ làm trong thư mục dự án này. Không sửa gì ở `Ong-Do-Xin-Chu`: đó là bản đang live thật.
-- Không sửa live khác. Live mới cần một chỗ nối mà khung chưa có thì sửa ở `template/du-an/khung/`: thêm mục tùy chọn nhỏ, giữ nguyên mặc định, chạy `bun test` trong `template/du-an/`, rồi `bun template/cong-cu/cap-nhat-khung.mjs <mã-live>`. Không sửa thẳng `khung/` trong `output/`. Cả một tính năng mới, như chào người vào phòng hay trò đố, thì không tự thêm vào khung: hỏi chủ kênh trước.
+- Không sửa live khác. Live mới cần một chỗ nối mà khung chưa có thì sửa ở `template/du-an/khung/`: thêm mục tùy chọn nhỏ, giữ nguyên mặc định, chạy `bun test` trong `template/du-an/`, rồi `bun template/cong-cu/cap-nhat-khung.mjs <mã-live>`. Không sửa thẳng `khung/` trong `output/`. Cả một tính năng mới, như chào người vào phòng hay trò đố, thì không tự thêm vào khung: trả về để chủ kênh quyết.
 - Không kết nối kênh TikTok thật, không đẩy code lên GitHub, trừ khi người dùng nhờ.
 
 ## Bước 1: Đủ đầu vào chưa
 
 Cần có `input/y-tuong/<mã-live>/INPUT-SPEC.md` và một kịch bản đã duyệt trong `input/kich-ban/`. Bước 7 của `TRANG-THAI.md` cho biết ai đã duyệt; người dùng tự đưa kịch bản và bảo làm thì cũng là đã duyệt.
 
-**Thiếu một trong hai thì không dựng.** Gọi skill `dieu-phoi-live` với đúng yêu cầu của người dùng, rồi để nó lo tiếp. Người dùng đã có kịch bản duyệt rồi mà chưa có spec thì dùng thẳng kịch bản.
+**Thiếu một trong hai thì không dựng.** Dừng, trả về còn thiếu file nào và câu "cần chạy skill `dieu-phoi-live`". Người dùng đã có kịch bản duyệt rồi mà chưa có spec thì dùng thẳng kịch bản.
+
+Dựng theo từng phần nhỏ: viết một phần, chạy phép thử của phần đó, ghi vào mục **Nhớ khi làm tiếp** của `TRANG-THAI.md` rồi mới sang phần sau. Đừng viết hết rồi mới thử. Kho nội dung và sân khấu thường dài, nên giao agent viết và chỉ xem lại bằng Grep, lệnh thử bình luận và ảnh chụp.
 
 ## Bước 2: Dựng chủ đề
 
@@ -50,7 +57,7 @@ Cần có `input/y-tuong/<mã-live>/INPUT-SPEC.md` và một kịch bản đã d
    - `chu-de.cjs`: khai báo cho khung.
    - `web/`: hình, chuyển động, tiếng, và `favicon.svg`.
    - `README.md` ở thư mục của live, không phải trong `chu-de/`: live hiểu bình luận thế nào, muốn sửa gì thì vào file nào.
-4. Chia việc khi chủ đề lớn. Bạn tự viết `chu-de.cjs` và phần hiểu bình luận trước, để dạng dữ liệu cố định. Sau đó hai agent này làm song song được vì mỗi bên một thư mục:
+4. Chia việc khi chủ đề lớn. Không có công cụ gọi agent thì tự làm lần lượt theo đúng yêu cầu trong `.claude/agents/`. Bạn tự viết `chu-de.cjs` và phần hiểu bình luận trước, để dạng dữ liệu cố định. Sau đó hai agent này làm song song được vì mỗi bên một thư mục:
    - `viet-noi-dung-live`: kho nội dung và lời đọc trong `lib/`;
    - `lam-man-hinh-live`: toàn bộ `web/`.
 
@@ -98,15 +105,15 @@ Chạy trong `output/<mã-live>/`:
    Gửi ba, bốn bình luận cùng lúc để thấy nhịp nhanh: kết quả vẫn hiện đủ, không bị cắt giữa chừng.
 4. Trong thư mục của live, chạy `bun ../../.claude/skills/chuan-bi-len-song/tao-san-giong.mjs --liet-ke`. Lệnh báo loại câu nào không tạo sẵn được thì viết lại câu đó.
 5. Đối chiếu từng dòng ở mục **Thế nào là xong** của `INPUT-SPEC.md`, và sáu điều ở mục **Làm phần lõi trước** của `template/BAI-HOC-LIVE.md`.
-6. Người dùng gọi thẳng skill này: giao agent `kiem-tra-live` soi lại với con mắt mới. Sửa những lỗi nó tìm ra, rồi chạy lại đúng phép thử liên quan.
+6. Không tự gọi `kiem-tra-live`: người gọi skill này sẽ giao, để người soát không phải là người vừa viết.
 
 ## Bước 4: Bàn giao
 
-Đang chạy trong `dieu-phoi-live` thì trả kết quả kiểm tra về cho nó, để nó gọi `kiem-tra-live` và viết báo cáo. Người dùng gọi thẳng thì làm như dưới đây.
+Trả về tối đa 40 dòng, không chép code hay cả kết quả lệnh:
 
-Báo cho người dùng:
-
+- Dòng đầu: `ĐÃ DỰNG`, `ĐÃ SỬA`, hoặc `CÒN DỞ` kèm lý do.
+- Lỗi đã sửa, lỗi chưa sửa, câu cần chủ kênh quyết.
 - Thư mục của live và lệnh chạy: `cd output\<mã-live>`, `bun install`, `bun start`. Muốn đem đi thì chép cả thư mục. Trang live http://localhost:3100, trang quản trị http://localhost:3100/admin. Giọng đọc không chạy thì chỉ mục **Giọng đọc** trong `khung/README.md`.
 - Đã kiểm tra gì, và **chưa kiểm tra gì**. Phòng TikTok thật thì luôn ghi là chưa thử, trừ khi đã thử.
-- Muốn phát thì gọi skill `chuan-bi-len-song`.
+- Việc tiếp: giao agent `kiem-tra-live`, rồi `chuan-bi-len-song` khi muốn phát.
 - Nhờ họ nghe thử giọng và nhạc, vì bạn không nghe được.

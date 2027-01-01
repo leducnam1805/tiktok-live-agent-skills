@@ -32,4 +32,6 @@ Chỉ tắt những server do bạn mở. Không kết nối kênh TikTok thật
 
 ## Báo cáo
 
-Xếp lỗi theo mức nặng. Mỗi lỗi ghi: gõ gì hoặc làm gì, đang ra sao, đáng lẽ ra sao, nằm ở file và dòng nào. Chỉ báo lỗi bạn đã thấy xảy ra; điều mới nghi ngờ thì ghi riêng. Cuối cùng ghi những gì đã kiểm tra, mỗi việc kèm lệnh đã chạy và dòng kết quả chép nguyên, rồi những gì chưa. Không có kết quả lệnh thì là chưa kiểm tra. Không có lỗi thì nói là không có.
+Được giao soát lại những lỗi đã sửa thì chỉ thử các lỗi đó và vài câu gần giống, báo từng lỗi: đã hết hay còn.
+
+Xếp lỗi theo mức nặng. Lỗi cùng nguyên nhân thì gộp một dòng, kèm đủ câu gây lỗi. Không chép lại đoạn code hay cả kết quả lệnh dài. Mỗi lỗi ghi: gõ gì hoặc làm gì, đang ra sao, đáng lẽ ra sao, nằm ở file và dòng nào. Chỉ báo lỗi bạn đã thấy xảy ra; điều mới nghi ngờ thì ghi riêng. Cuối cùng ghi những gì đã kiểm tra, mỗi việc kèm lệnh đã chạy và dòng kết quả chép nguyên, rồi những gì chưa. Không có kết quả lệnh thì là chưa kiểm tra. Không có lỗi thì nói là không có.

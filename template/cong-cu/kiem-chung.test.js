@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
-import { checkQuestions, checkReferences, checkResearch, findScript, quoteIsIn } from './kiem-chung.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { checkQuestions, checkReferences, checkResearch, checkStatus, findScript, quoteIsIn } from './kiem-chung.mjs';
 
 const research = (rows) => `| Mã | Ý | Nguồn | Trích nguyên văn | Trạng thái |\n| :--- | :--- | :--- | :--- | :--- |\n${rows}`;
 const qa = (rows) => `| # | Mục | Trả lời | Ai chọn | Trạng thái |\n| :--- | :--- | :--- | :--- | :--- |\n${rows}`;
@@ -45,4 +46,26 @@ test('tìm câu trích trong trang web dù khác thẻ, dấu câu, cách viết
   expect(quoteIsIn('Quan Thánh ... trăm quẻ', page)).toBe(true);
   expect(quoteIsIn('Quan Thánh gồm hai trăm quẻ', page)).toBe(false);
   expect(quoteIsIn('bịa', page)).toBe(false);
+});
+
+const progress = (rows) => `| # | Bước | Trạng thái | Kết quả hoặc ghi chú | Lúc |\n| :--- | :--- | :--- | :--- | :--- |\n${rows.map(([id, status]) => `| ${id} | Bước ${id} | ${status} | | |`).join('\n')}`;
+
+test('bước ghi Xong mà không có kết quả thì bị báo, và là bước phải làm tiếp', () => {
+  expect(checkStatus(progress([[1, 'Xong'], [2, 'Đang làm'], [3, 'Chưa làm']]))).toMatchObject({ errors: [], next: { id: 2 } });
+  expect(checkStatus(progress([[1, 'Xong'], [2, 'Xong']]))).toEqual({ errors: [], next: null });
+  const lied = checkStatus(progress([[1, 'Xong'], [2, 'Xong'], [3, 'Xong']]), { 2: 'còn 3 câu mở' });
+  expect(lied.next.id).toBe(2);
+  expect(lied.errors.join()).toContain('còn 3 câu mở');
+  expect(lied.errors.join()).toContain('bước 3 ghi Xong khi bước 2 chưa xong');
+  expect(checkStatus(progress([[1, 'Gần xong']])).errors.join()).toContain('Gần xong');
+  expect(checkStatus('trống').errors).toHaveLength(1);
+});
+
+test('skill đủ ngắn để Claude Code giữ trọn khi rút gọn cuộc trò chuyện', () => {
+  // Claude Code chỉ giữ 5.000 token đầu của mỗi skill sau khi rút gọn. 12.000 byte tiếng Việt là mức ước chừng, chưa đếm token thật.
+  const skills = new URL('../cai-vao-claude/skills/', import.meta.url);
+  for (const name of readdirSync(skills)) {
+    const size = readFileSync(new URL(`${name}/SKILL.md`, skills)).length;
+    expect(`${name}: ${size > 12000 ? `${size} byte, quá dài` : 'vừa'}`).toBe(`${name}: vừa`);
+  }
 });

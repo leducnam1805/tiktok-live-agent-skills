@@ -60,6 +60,19 @@ Tiến độ được ghi trong `TRANG-THAI.md`, nên tắt máy giữa chừng 
 2. Chạy thử theo [README.md](README.md), gửi vài bình luận và một món quà ở trang quản trị.
 3. Chỗ nào chưa vừa ý thì dùng `/sua-chu-de`.
 
+## Để Claude không quên và ít làm sai
+
+Claude chỉ nhớ được một lượng chữ trong mỗi cuộc trò chuyện. Đầy thì nó tự rút gọn phần cũ, có thể mất chi tiết. Bộ skill đã ghi mọi thứ cần nhớ ra file, còn bạn nên:
+
+- **Mỗi live một cuộc trò chuyện.** Xong một live hoặc đổi việc thì mở cuộc mới.
+- **Duyệt kịch bản xong thì mở cuộc mới,** gõ `/dieu-phoi-live <mã-live>`. Claude đọc file trạng thái rồi dựng tiếp, không hỏi lại.
+- **Chọn chế độ hỏi cho live định phát thật.** Bạn duyệt giữa đường thì sai được bắt sớm.
+- **Mỗi lần nhờ sửa một việc,** kèm nguyên văn bình luận hoặc ảnh.
+- **Thấy Claude nhớ nhầm** thì gõ: "chạy kiem-chung rồi đọc lại TRANG-THAI". Vẫn sai thì mở cuộc mới và gõ `/dieu-phoi-live chạy tiếp`.
+- **Muốn xem đầy tới đâu** thì gõ `/context`.
+
+Các cách này giảm sai chứ không hết sai. Trước khi phát vẫn phải đọc báo cáo và tự chạy thử.
+
 ## Sửa một live
 
 Nói càng cụ thể càng tốt: chép **nguyên văn** bình luận của người xem, hoặc gửi ảnh chụp màn hình.
@@ -110,7 +123,7 @@ Mở PowerShell ở thư mục này:
 bun template\cong-cu\kiem-chung.mjs ong-do
 ```
 
-Lệnh trên xem nguồn, hỏi đáp, bản yêu cầu và kịch bản có khớp nhau không. Kết quả tốt là `Không thấy chỗ nào lệch.`
+Lệnh trên xem nguồn, hỏi đáp, bản yêu cầu và kịch bản có khớp nhau không, và bước nào ghi xong mà không có kết quả. Kết quả tốt là `Không thấy chỗ nào lệch.`
 
 ```powershell
 bun template\cong-cu\kiem-chung.mjs ong-do --chay
