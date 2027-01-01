@@ -78,6 +78,10 @@ Agent là người phụ, làm một việc rồi báo lại. Skill tự gọi c
 
 **Cài hoặc cập nhật:** mở PowerShell ở thư mục này, chạy `robocopy template\cai-vao-claude .claude /E`, rồi mở lại Claude Code. Lệnh chép đè các file cùng tên trong `.claude/`.
 
+## Bài học từ live thật
+
+[BAI-HOC-LIVE.md](BAI-HOC-LIVE.md) ghi người xem thật cư xử ra sao, phần nào đáng làm trước, và khung còn thiếu gì so với bản ông đồ riêng. Skill và agent đều đọc file này. Có số liệu mới thì sửa ở đó, không phải sửa từng skill.
+
 ## Chặn Claude bịa thông tin
 
 Lúc live chạy không có AI tự nghĩ câu trả lời: máy chọn từ kho viết sẵn trong `chu-de/`. Chỗ có thể bịa là lúc Claude làm live, nên có các chốt sau:

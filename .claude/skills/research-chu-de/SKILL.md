@@ -18,8 +18,9 @@ Chỉ ghi file `input/y-tuong/<mã-live>/RESEARCH.md`, mã live viết thường
 ## Tìm gì
 
 1. **Trong dự án trước:** phần "Khung đã lo sẵn" của `template/du-an/khung/HUONG-DAN-THEM-CHU-DE.md` để biết live làm được gì; `README.md` của các live trong `output/` để không trùng nhân vật, bối cảnh; tài liệu người dùng đã để trong `input/`. Live nào có `data/binh-luan/` thì xem người xem thật hay gõ kiểu gì, không chép tên hay ID của họ ra.
+   Đọc thêm `template/BAI-HOC-LIVE.md`: cách người xem thật gõ và chờ. Các số ở đó là của live ông đồ, không ghi vào bảng nguồn như sự thật về chủ đề mới.
 2. **Chủ đề là gì:** nguồn gốc, cách làm ngoài đời, từ ngữ đúng, điều kiêng kỵ, thời điểm trong năm hợp để phát.
-3. **Người xem muốn gì:** họ xin điều gì, gõ ra sao, câu hỏi hay gặp. Tìm live hay video cùng loại nếu xem được.
+3. **Người xem muốn gì:** họ xin điều gì, gõ ra sao, câu hỏi hay gặp. Điều gì làm kết quả thành của riêng họ (tên, tuổi, người thân)? Họ hay lo chuyện gì quanh chủ đề này? Tìm live hay video cùng loại nếu xem được.
 4. **Kho nội dung:** cần những mục gì, bao nhiêu thì không lặp, lấy ở đâu, có được phép dùng không. Danh sách cổ thường có nhiều bản khác nhau; ghi rõ lấy bản nào.
 5. **Rủi ro:** quy định TikTok và luật Việt Nam chạm tới chủ đề, nhất là mê tín, cờ bạc, sức khỏe, trẻ em, giả giấy tờ, bản quyền.
 
@@ -42,7 +43,7 @@ Chỉ ghi file `input/y-tuong/<mã-live>/RESEARCH.md`, mã live viết thường
 
 - **Điều đã biết:** từng nhóm ở trên, viết ngắn, gắn mã nguồn.
 - **Hai hoặc ba hướng làm live:** nhân vật, thứ được tặng, điểm hay, điểm yếu. Đánh dấu hướng đề xuất.
-- **Người xem có thể gõ:** ít nhất 15 câu, có câu cụt, không dấu, gõ mỗi tên. Ghi rõ câu nào lấy từ live thật, câu nào tự nghĩ.
+- **Người xem có thể gõ:** ít nhất 15 câu, ít nhất một phần ba là gõ trơn một hai từ; có câu không dấu, gõ mỗi tên, xin cho người khác, và kể nỗi lo mà không xin gì. Ghi rõ câu nào lấy từ live thật, câu nào tự nghĩ.
 - **Cần người dùng chọn:** chỉ những điều tìm trên mạng không trả lời được, mỗi điều kèm các lựa chọn.
 - **Chưa tìm được:** kể cả trang không mở được.
 

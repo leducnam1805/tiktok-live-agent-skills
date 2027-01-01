@@ -13,6 +13,8 @@ Tôi muốn làm một buổi live TikTok khung dọc với chủ đề: <TÊN C
 Kiểu live: người xem bình luận để xin một thứ. Nhân vật chính làm ra thứ đó trên màn hình trong khoảng 18 giây rồi đọc lời tặng bằng giọng máy. Phần mềm tự chạy, không cần người diễn. Tôi chỉ biết tên chủ đề, không rành kỹ thuật.
 
 Làm lần lượt:
+Kinh nghiệm từ live thật: người xem ở lại khoảng một phút và hay gõ trơn một hai từ, nhất là tên mình; hơn 80% chỉ xem, không bình luận; quà thường rất nhỏ. Nên kết quả phải nhanh, mang dấu riêng của người xin, và màn hình luôn có gì để xem.
+
 1. Tìm hiểu trên mạng: chủ đề này là gì, người Việt quen với nó thế nào, người xem sẽ xin gì và gõ ra sao, có gì trái luật hay trái quy định TikTok. Lập bảng nguồn: mã N1, N2..., ý, link, câu trích đúng từng chữ từ trang, trạng thái. Điều không có nguồn thì ghi "Suy ra", không tìm được thì nói rõ, đừng đoán.
 2. Tự soát lại phần vừa tìm: mở lại từng link, câu trích có thật trên trang và có chứng minh đúng ý đó không. Đúng thì ghi "Đã xác minh", không thì "Chưa xác minh".
 3. Lập bảng hỏi đáp gồm mọi chỗ chưa rõ hoặc chưa tốt mà cần tôi quyết. Các cột: số, mục, chưa tốt ở đâu, câu hỏi và lựa chọn, trả lời, ai chọn, trạng thái. Trạng thái là một trong: Chưa hỏi, Chờ trả lời, Cần hỏi lại, Đã chốt, Không cần nữa.
@@ -39,12 +41,12 @@ MẪU INPUT SPEC
 | Mỗi lượt trả về gì | | | |
 | Lời đọc | | | |
 | Quà và tim | | | |
-| Lúc vắng khách, lúc đông | | | |
+| Lúc vắng khách, lúc đông, người chỉ xem | | | |
 | Giọng, nhạc | | | |
 
 ## Người xem gõ gì thì được gì
 
-Bảng ít nhất 10 câu gõ thật và kết quả đúng của từng câu. Có câu cụt, không dấu, chỉ gõ tên, câu trò chuyện phải bỏ qua, và câu xấu phải chặn.
+Bảng ít nhất 10 câu gõ thật và kết quả đúng của từng câu. Có câu cụt, không dấu, chỉ gõ tên, xin mà không nói xin gì, kể nỗi lo, câu trò chuyện phải bỏ qua, và câu xấu phải chặn.
 
 ## Kho nội dung
 
@@ -56,7 +58,7 @@ Cần những loại mục nào, mỗi loại bao nhiêu, mỗi mục gồm gì,
 
 ## Thế nào là xong
 
-Danh sách điều kiểm tra được, ví dụ "gõ mỗi tên vẫn được một quẻ", "lời đọc dưới 160 ký tự".
+Danh sách điều kiểm tra được, ví dụ "gõ mỗi tên vẫn được một quẻ", "lời đọc dưới 160 ký tự", "có 2 người chờ thì làm nhanh hơn", "câu nói với cả phòng không có tên hay số".
 
 ## Chủ kênh cần đưa thêm
 

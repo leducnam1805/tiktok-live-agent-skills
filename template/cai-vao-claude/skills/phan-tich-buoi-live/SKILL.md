@@ -17,6 +17,14 @@ Bước này chỉ đọc dữ liệu, chạy được cả lúc đang live. Kh�
 bun khung/cong-cu/phan-tich-buoi.mjs --cac-buoi
 ```
 
+Rồi lấy chỉ số của mọi buổi để so, lệnh này chỉ đọc và không in tên ai:
+
+```bash
+bun ../../.claude/skills/phan-tich-buoi-live/chi-so-buoi.mjs
+```
+
+Nó in tỉ lệ người bình luận, giờ chờ, giọng có kịp không, quà, người quay lại. Live đã chép ra ngoài thì vẫn chạy ở `output/<mã-live>/` và ghi thêm đường dẫn tới `data/live-history.sqlite` của bản đó. Mốc để so nằm ở mục **Đo sau mỗi buổi** trong `template/BAI-HOC-LIVE.md`.
+
 - Người dùng không nói buổi nào thì lấy buổi mới nhất, và nói rõ đó là buổi nào.
 - Giờ trong tên file là giờ Việt Nam lúc kết nối.
 - Buổi của bản live ông đồ cũ nằm ở `Ong-Do-Xin-Chu\data\binh-luan`. Chỉ đọc khi người dùng nhờ xem buổi ở đó, và không ghi gì vào thư mục đó.
@@ -32,6 +40,8 @@ Nếu câu hỏi liên quan tới quà, thời gian chờ hoặc so nhiều bu�
 
 - Lấy vài câu trong báo cáo, chạy `bun khung/cong-cu/thu-binh-luan.mjs "<câu>"`. Câu mà code hiện tại đã hiểu thì không phải việc cần sửa nữa: buổi đó chạy bản cũ.
 - Tách hai chuyện khác nhau: **không hiểu lời xin** (sửa cách hiểu) và **hiểu nhưng không đọc** (giọng tạo chậm, tắt giọng, màn hình tải lại, rớt kết nối).
+- Mỗi người chỉ ở lại khoảng một phút, nên xem cả giờ chờ: hiểu đúng mà làm quá trễ thì người xin có thể đã đi.
+- So hai buổi thì ghi giờ phát, số người và bản code có đổi không. Chênh vài phần trăm ở buổi ít người chưa nói lên điều gì.
 - Con số nào là suy đoán thì ghi là suy đoán.
 
 ## 4. Trả lời
@@ -40,8 +50,11 @@ Mở đầu bằng câu trả lời cho điều người dùng hỏi. Rồi đ�
 
 1. Bảng nguyên nhân: bao nhiêu bình luận, bao nhiêu người, ví dụ.
 2. Từ một đến năm việc nên sửa, việc giúp được nhiều người nhất đứng đầu.
-3. Hỏi một câu: có muốn sửa luôn không. Đồng ý thì làm theo skill `sua-chu-de`.
+3. Tính năng nào gần như không ai dùng, tính theo số người. Đề xuất ngừng làm thêm, không tự bỏ.
+4. Hỏi một câu: có muốn sửa luôn không. Đồng ý thì làm theo skill `sua-chu-de`.
 
 Số liệu và câu ví dụ phải chép từ kết quả công cụ hoặc file CSV; không đủ dữ liệu thì nói không đủ.
+
+Số liệu mới trái với `template/BAI-HOC-LIVE.md` thì nói ra và đề xuất sửa file đó, chỉ ghi số gộp.
 
 Không nêu tên hay ID người xem nếu người dùng không hỏi. Không chép file bình luận ra khỏi `data/`.

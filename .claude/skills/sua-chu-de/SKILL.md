@@ -18,9 +18,13 @@ Người dùng đã chép live ra ngoài và đang phát bản đó thì hỏi h
 | Không hiểu, hiểu sai bình luận | `bun khung/cong-cu/thu-binh-luan.mjs "<nguyên văn>"` | `output/<mã-live>/chu-de/lib/` |
 | Thiếu nội dung, lời đọc dở | Lệnh trên in cả lời tặng | `output/<mã-live>/chu-de/lib/`; việc nhiều thì giao agent `viet-noi-dung-live` |
 | Hình ảnh, chữ bị che, chuyển động | Chụp bằng `chup-live.mjs`, cách chạy ở đầu file `khung/cong-cu/chup-live.mjs` | `output/<mã-live>/chu-de/web/`; việc nhiều thì giao agent `lam-man-hinh-live` |
+| Người xem chờ lâu | `chi-so-buoi.mjs` của skill `phan-tich-buoi-live`, dòng giờ chờ | `web/san-khau.js`: nhanh từ 2 người chờ, đoạn mã trong `template/BAI-HOC-LIVE.md`; rút ngắn lời đọc |
+| Lời với cả phòng, cảm ơn tim không có tiếng | `bun ../../.claude/skills/chuan-bi-len-song/tao-san-giong.mjs --liet-ke` báo câu nào đổi theo tên hoặc số | Viết lại thành câu cố định, rồi tạo sẵn giọng như skill `chuan-bi-len-song` |
 | Giọng, nhịp, âm lượng | Trang quản trị, không cần sửa code | Muốn đổi mặc định thì sửa `host` trong `chu-de.cjs` |
 | Nhạc nền | Nghe trên trang live | `web/assets/nhac/`; chỉ dùng bài tự làm hoặc có quyền phát |
 | Từ tục lọt qua, hoặc câu lành bị khóa nick | Lệnh thử bình luận ghi rõ vì sao bị lọc | `template/du-an/khung/lib/moderation.cjs`, rồi cập nhật khung như bên dưới |
+
+Người dùng xin thêm tính năng đã thấy ở bản ông đồ riêng (chào khách, đố chữ, đồng hồ tặng quà, lưu ảnh...) thì tra bảng **Khung có gì, chưa có gì** trong `template/BAI-HOC-LIVE.md` trước. Khung chưa có thì nói rõ đó là việc thêm vào khung, lớn hơn một lần sửa, và hỏi họ có làm không.
 
 README của từng chủ đề ghi rõ muốn sửa gì thì vào file nào. Đọc nó trước.
 

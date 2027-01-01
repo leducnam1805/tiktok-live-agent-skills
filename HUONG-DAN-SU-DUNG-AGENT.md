@@ -4,7 +4,7 @@ Bạn chỉ cần nhớ một lệnh cho mỗi việc. Lệnh đó tự gọi c�
 
 ## Bắt đầu
 
-1. Mở Claude Code ở đúng thư mục `D:\ai\Sample\tiktok\agent_live_tiktok`. Mở ở thư mục khác thì Claude không thấy các lệnh bên dưới.
+1. Mở Claude Code ở đúng thư mục này, nơi có `input`, `template` và `output`. Mở ở thư mục khác thì Claude không thấy các lệnh bên dưới.
 2. Gõ lệnh vào khung chat, hoặc nói bằng lời thường, ví dụ "làm cho tôi live xin quẻ đầu năm".
 3. Claude hỏi quyền ghi file hay chạy lệnh thì đọc rồi bấm đồng ý.
 
@@ -77,9 +77,11 @@ Live đang chạy không tự đổi theo. Sửa xong thì tắt server, chạy 
 
 ## Phát live
 
-- **Trước giờ phát:** `/chuan-bi-len-song <mã-live>` dẫn bạn từng phần: server, OBS, âm thanh, chạy thử. Nút **Phát LIVE** do bạn tự bấm.
+- **Trước giờ phát:** `/chuan-bi-len-song <mã-live>` dẫn bạn từng phần: server, tạo sẵn giọng, OBS, âm thanh, chạy thử. Lần đầu nên làm sớm khoảng 20 phút để máy tạo giọng. Nút **Phát LIVE** do bạn tự bấm.
 - **Khi đang phát:** phải có người đọc bình luận, vì live không nhận ra hết lời tự hại. Thấy khung "Có người cần được hỏi han ngay" thì trả lời người đó bằng lời của mình, đừng để nhân vật diễn. Họ đang gặp nguy hiểm thì khuyên gọi 115 hoặc người thân.
-- **Sau khi phát:** `/phan-tich-buoi-live <mã-live>` tìm những câu bị sót và nguyên nhân.
+- **Sau khi phát:** `/phan-tich-buoi-live <mã-live>` tìm những câu bị sót và nguyên nhân, kèm giờ chờ và tỉ lệ giọng đọc kịp của từng buổi.
+
+Claude làm live mới theo những gì học được từ live ông đồ, ghi ở [template/BAI-HOC-LIVE.md](template/BAI-HOC-LIVE.md). File đó cũng ghi những tính năng ông đồ có mà live mới chưa có.
 
 Không đưa khóa luồng (stream key) hay mật khẩu cho Claude. Ảnh chụp màn hình có khóa luồng thì che lại trước khi gửi.
 

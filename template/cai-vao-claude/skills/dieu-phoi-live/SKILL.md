@@ -49,6 +49,13 @@ Chế độ tự động thì thêm chữ `tự động` vào đầu tham số k
 - **Bước 7, chế độ hỏi:** cho xem ý chính, một lượt mẫu, điểm cần chọn kèm đề xuất, rủi ro còn lại. **Dừng tới khi họ đồng ý.** Chế độ tự động: mục **Cần duyệt** lấy đề xuất, trừ khi trái với spec.
 - **Bước 9:** sửa lỗi nó tìm ra, chạy lại đúng phép thử liên quan rồi giao kiểm tra lại. Tối đa ba vòng; lỗi nào còn thì ghi lên đầu báo cáo, không giấu và không gọi là xong.
 
+## Học từ live đã phát
+
+Đọc `template/BAI-HOC-LIVE.md` trước khi bắt đầu: người xem thật cư xử thế nào, phần lõi phải có, khung chưa có gì.
+
+- **Phần lõi trước.** Kiểm sáu điều ở mục **Làm phần lõi trước** sau bước 4 (có trong spec) và sau bước 9 (chạy được).
+- **Không hứa thứ khung chưa có.** Spec hay kịch bản nhắc tới tính năng ghi "Chưa có" trong bảng của file đó thì bỏ ra, chuyển thành gợi ý. Chủ kênh vẫn muốn thì nói rõ là phải sửa khung và chờ họ đồng ý. Chế độ tự động thì không làm.
+
 ## File trạng thái
 
 `input/y-tuong/<mã-live>/TRANG-THAI.md`, mã live viết thường, không dấu, gạch ngang. Tạo ngay khi bắt đầu, cập nhật **trước và sau mỗi bước**, để tắt máy giữa chừng vẫn chạy tiếp được.
@@ -92,4 +99,5 @@ Viết `BAO-CAO.md` rồi nói lại ngắn gọn cho người dùng:
 2. **Claude đã chọn thay bạn:** từng điều, vì sao, muốn đổi thì nói câu gì. Chế độ tự động thì đây là phần quan trọng nhất.
 3. **Đã thử:** bảng gồm việc gì, lệnh nào, kết quả chép nguyên. Không có kết quả lệnh hoặc ảnh thì chuyển xuống phần chưa thử.
 4. Còn lỗi gì, điều gì chưa xác minh, **chưa thử gì**. Phòng TikTok thật luôn ghi là chưa thử, trừ khi đã thử. Giọng và nhạc thì nhờ họ nghe, vì bạn không nghe được.
-5. Bước tiếp: `/sua-chu-de <mã-live> ...` để sửa, `/chuan-bi-len-song <mã-live>` khi sắp phát.
+5. Tính năng chủ kênh nhắc tới mà khung chưa có, và phần lõi nào còn thiếu.
+6. Bước tiếp: `/sua-chu-de <mã-live> ...` để sửa, `/chuan-bi-len-song <mã-live>` khi sắp phát.

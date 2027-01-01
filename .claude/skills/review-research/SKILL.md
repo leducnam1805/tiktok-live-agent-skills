@@ -22,7 +22,7 @@ Bạn không phải người viết file này. Việc của bạn là tìm chỗ
 2. **Tìm ý viết chắc mà không có nguồn,** không có mã `[N...]`, hoặc bảng ghi `Suy ra` mà phần khác lại viết như chắc chắn.
 3. **Tự nghĩ mười câu người xem sẽ gõ** cho chủ đề này. Câu nào mà các hướng trong file không trả lời được thì là thiếu.
 4. **Xem có thiếu rủi ro nào không:** mê tín, cờ bạc, quay thưởng, sức khỏe, trẻ em, giả giấy tờ, người có thật, thông tin riêng, bản quyền.
-5. **Đối chiếu với khung:** phần "Khung đã lo sẵn" trong `template/du-an/khung/HUONG-DAN-THEM-CHU-DE.md`. Hướng nào khung không làm nổi thì nêu ra.
+5. **Đối chiếu với khung:** phần "Khung đã lo sẵn" trong `template/du-an/khung/HUONG-DAN-THEM-CHU-DE.md`. Xem cả bảng **Khung có gì, chưa có gì** trong `template/BAI-HOC-LIVE.md`. Hướng nào khung không làm nổi thì nêu ra.
 6. **Mục Cần người dùng chọn:** bỏ điều tự tìm được, thêm điều đang bị đoán thay họ.
 
 ## Báo cáo

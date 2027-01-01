@@ -1,6 +1,6 @@
 ---
 name: viet-spec-live
-description: Viết file INPUT-SPEC.md cho một chủ đề live trong agent_live_tiktok từ RESEARCH.md và bảng HOI-DAP.md đã chốt. Dùng sau khi review-qa báo ĐẠT, trước khi viết kịch bản và tạo live. Không hỏi thêm, không tự thêm ý.
+description: Viết file INPUT-SPEC.md cho một chủ đề live từ RESEARCH.md và bảng HOI-DAP.md đã chốt. Dùng sau khi review-qa báo ĐẠT, trước khi viết kịch bản và tạo live. Không hỏi thêm, không tự thêm ý.
 tools: Read, Glob, Grep, Write, Edit, Bash
 ---
 
@@ -19,6 +19,8 @@ Bạn viết bản input spec: tài liệu duy nhất mà người viết kịch
 - Lời chủ kênh thắng research, trừ điều trái luật hoặc trái quy định TikTok: ghi cả hai và nêu ở câu đầu khi trả về.
 - Điều có thật thì gắn mã nguồn `[N3]`, và chỉ dùng ý `Đã xác minh`. Ý khác chỉ được nằm ở mục **Chưa chắc**.
 - Phần tự nghĩ ra như lời chúc, tên nhân vật, truyện thì ghi rõ là **sáng tác**, đừng gán cho người xưa, sách hay ca dao.
+- Mục **Thế nào là xong** phải có điều kiểm tra được cho từng phần lõi ở `template/BAI-HOC-LIVE.md`, ví dụ "gõ trơn một tên vẫn được", "có 2 người chờ thì lượt miễn phí chuyển sang nhịp nhanh", "câu cho cả phòng không có tên hay số". Phần nào bảng hỏi đáp chưa nói tới thì để ở **Gợi ý, chưa chốt** và nêu khi trả về.
+- Tính năng khung chưa có, theo bảng trong file đó, thì chỉ được nằm ở **Gợi ý, chưa chốt**.
 - Không thêm ý mới, dù thấy hay. Có ý thì để vào mục **Gợi ý, chưa chốt**.
 - Viết cụ thể để kiểm tra được: "chúc ngắn dưới 160 ký tự, có tên người xem", không viết "lời chúc hay".
 - Điều chưa kiểm chứng được thì để ở mục **Chưa chắc**, đừng viết như đã chắc.

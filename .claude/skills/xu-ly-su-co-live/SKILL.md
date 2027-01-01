@@ -26,9 +26,11 @@ Live đã chép ra ngoài thì chạy trong thư mục đó. Đang phát bản `
 | Thấy gì | Kiểm tra và chữa |
 | :--- | :--- |
 | Người xem nhắn mà không ai được trả lời | Trạng thái ghi mất kết nối: nhập `@tên_kênh`, bấm **Kết nối** ở trang quản trị, không cần tắt live. Server có tự nối lại trong 30 phút. Bình luận thử vẫn chạy khi đã rớt, nên đừng lấy đó làm bằng chứng còn kết nối |
-| Bấm **Kết nối** báo lỗi | Kênh phải đang phát. Kiểm tra tên kênh, chờ nửa phút sau khi lên sóng rồi bấm lại |
+| Bấm **Kết nối** báo lỗi | Kênh phải đang phát. Kiểm tra tên kênh, chờ nửa phút sau khi lên sóng rồi bấm lại. Lần nối đầu mà lỗi thì server không tự thử lại |
 | Chỉ vài người không được trả lời | Mỗi người một lượt miễn phí trong 10 phút; nick bị khóa; hoặc câu chưa được hiểu. Chạy `bun khung/cong-cu/thu-binh-luan.mjs "<câu>"` để biết là trường hợp nào |
 | Có hình nhưng không đọc | Trạng thái giọng không phải "sẵn sàng": xem cửa sổ server. "stopped" thường do dòng `TTS_PYTHON` trong file `.env` của live trỏ sai chỗ |
+| Lời với cả phòng, cảm ơn tim bị im, lời tặng vẫn có tiếng | Câu đó chưa được tạo giọng sẵn. Đang live thì cứ để vậy, chữ vẫn hiện; đừng chạy lệnh tạo giọng lúc này. Hết buổi thì làm mục **Tạo sẵn giọng** của skill `chuan-bi-len-song` |
+| Người xem phải chờ lâu | Tắt **Giọng người xem** ở trang quản trị, lượt ngắn lại ngay. Hết buổi thì dùng `sua-chu-de` để làm nhanh từ 2 người chờ |
 | Đọc sót khi đông người | Giọng tạo chậm hơn nhịp live. Đóng bớt chương trình nặng, tắt **Giọng người xem** ở trang quản trị |
 | Người xem không nghe tiếng, máy vẫn chạy | Đường tiếng: xem mục tách tiếng trong `.claude/skills/chuan-bi-len-song/obs-va-live-studio.md` |
 | Nghe tiếng hai lần | Có hai màn hình live đang mở. Đóng tab `localhost:3100`, chỉ giữ OBS và trang quản trị |

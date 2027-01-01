@@ -23,7 +23,7 @@ File mới phải nằm trong một trong ba thư mục này, không đặt thê
 ## Giới hạn
 
 - Chỉ làm trong thư mục dự án này. Không sửa gì ở `Ong-Do-Xin-Chu`: đó là bản đang live thật.
-- Không sửa live khác. Live mới cần một chỗ nối mà khung chưa có thì sửa ở `template/du-an/khung/`: thêm mục tùy chọn, giữ nguyên mặc định, chạy `bun test` trong `template/du-an/`, rồi `bun template/cong-cu/cap-nhat-khung.mjs <mã-live>`. Không sửa thẳng `khung/` trong `output/`.
+- Không sửa live khác. Live mới cần một chỗ nối mà khung chưa có thì sửa ở `template/du-an/khung/`: thêm mục tùy chọn nhỏ, giữ nguyên mặc định, chạy `bun test` trong `template/du-an/`, rồi `bun template/cong-cu/cap-nhat-khung.mjs <mã-live>`. Không sửa thẳng `khung/` trong `output/`. Cả một tính năng mới, như chào người vào phòng hay trò đố, thì không tự thêm vào khung: hỏi chủ kênh trước.
 - Không kết nối kênh TikTok thật, không đẩy code lên GitHub, trừ khi người dùng nhờ.
 
 ## Bước 1: Đủ đầu vào chưa
@@ -40,7 +40,7 @@ Cần có `input/y-tuong/<mã-live>/INPUT-SPEC.md` và một kịch bản đã d
    bun template/cong-cu/tao-du-an.mjs <mã-live> "<Tên live>" input/kich-ban/KICH-BAN-<MÃ-LIVE>.md
    ```
 
-2. Đọc `output/<mã-live>/khung/HUONG-DAN-THEM-CHU-DE.md`: bảng đầy đủ các mục phải khai báo. Chọn mẫu gần nhất để học cách viết, không chép nội dung. Mẫu trong `output/` có thể đã bị xóa hoặc chính là live đang làm; khi đó dùng `template/du-an/chu-de`:
+2. Đọc `output/<mã-live>/khung/HUONG-DAN-THEM-CHU-DE.md`: bảng đầy đủ các mục phải khai báo. Đọc `template/BAI-HOC-LIVE.md`: phần lõi phải có, cách làm nhanh khi đông, và những gì khung chưa có. Chọn mẫu gần nhất để học cách viết, không chép nội dung. Mẫu trong `output/` có thể đã bị xóa hoặc chính là live đang làm; khi đó dùng `template/du-an/chu-de`:
    - `template/du-an/chu-de`: nhỏ nhất, kho nội dung cố định.
    - `output/bien-so/chu-de`: người xem đưa con số hoặc lựa chọn, kết quả ghép tại chỗ.
    - `output/ong-do/chu-de`: kho nội dung lớn, nhận tên riêng, nhiều nhóm người xem.
@@ -61,7 +61,11 @@ Cần có `input/y-tuong/<mã-live>/INPUT-SPEC.md` và một kịch bản đã d
 - **`clean` đã bị rút gọn:** "9999" thành "99", và mất ký hiệu lạ. Cần số hoặc ký hiệu thì đọc từ `raw`.
 - **Dãy trên 5 số bị coi là số điện thoại.** Chủ đề cần dãy dài hơn thì đặt `maxDigits`.
 - **Lời xin có phần chọn ngẫu nhiên thì cần `key`,** nếu không thì gõ lại cùng một câu sẽ bị coi là đổi ý.
-- **Câu đọc tối đa 160 ký tự,** tính cả tên người xem dài 26 ký tự. Số nên đổi ra chữ để giọng đọc đúng.
+- **Câu đọc tối đa 160 ký tự,** tính cả tên người xem dài 26 ký tự, và càng ngắn càng kịp: máy cần khoảng 2 giây để tạo 1 giây tiếng. Số nên đổi ra chữ để giọng đọc đúng.
+- **Câu cho cả phòng phải cố định.** `announce`, `lines.likeThanks`, `lines.greetingReply` không chèn tên, số tim hay giờ, để tạo giọng sẵn được. Mặc định của khung có đọc số tim, nên luôn khai báo `likeThanks` riêng. Ở live ông đồ, 83% các câu này bị im vì tạo giọng không kịp.
+- **Đông thì phải nhanh.** Khung chỉ tăng nhịp khi hơn 5 người chờ. Thêm `planMode` để nhanh từ 2 người, đoạn mã trong `template/BAI-HOC-LIVE.md`.
+- **Xin mà chưa nói gì** ("em", "xin ạ"): khai báo `isRaisingHand` để hỏi lại, hoặc cho ngay một thứ hợp số đông.
+- **Kể nỗi lo mà không xin** (sắp thi, mất việc): nhận là lời xin và chọn lời động viên đúng chuyện. Lời tự hại thì để khung báo người trực.
 - **Từ nhiều nghĩa:** liệt kê nghĩa khác của từ khóa chính ("biển" số và đi "biển") rồi viết phép thử cho từng nghĩa.
 - **Thông tin riêng:** người xem gõ biển số xe, số điện thoại, địa chỉ thì `showComment` trả về chuỗi rỗng, để không hiện và không đọc.
 - **Đặt tên class và id riêng.** Trùng với `khung/web` là vỡ hình. Màu và phông đổi bằng biến `:root` trong `san-khau.css`.
@@ -91,8 +95,10 @@ Chạy trong `output/<mã-live>/`:
    ```
 
    Máy không có `node` thì thay bằng `bun`. Ảnh nằm trong `data/anh-thu/`. Tìm chữ bị cắt, hình đè lên nhau, khung trống, lỗi trong console.
-4. Đối chiếu từng dòng ở mục **Thế nào là xong** của `INPUT-SPEC.md`.
-5. Người dùng gọi thẳng skill này: giao agent `kiem-tra-live` soi lại với con mắt mới. Sửa những lỗi nó tìm ra, rồi chạy lại đúng phép thử liên quan.
+   Gửi ba, bốn bình luận cùng lúc để thấy nhịp nhanh: kết quả vẫn hiện đủ, không bị cắt giữa chừng.
+4. Trong thư mục của live, chạy `bun ../../.claude/skills/chuan-bi-len-song/tao-san-giong.mjs --liet-ke`. Lệnh báo loại câu nào không tạo sẵn được thì viết lại câu đó.
+5. Đối chiếu từng dòng ở mục **Thế nào là xong** của `INPUT-SPEC.md`, và sáu điều ở mục **Làm phần lõi trước** của `template/BAI-HOC-LIVE.md`.
+6. Người dùng gọi thẳng skill này: giao agent `kiem-tra-live` soi lại với con mắt mới. Sửa những lỗi nó tìm ra, rồi chạy lại đúng phép thử liên quan.
 
 ## Bước 4: Bàn giao
 

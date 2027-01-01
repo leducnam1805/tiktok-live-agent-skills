@@ -1,6 +1,6 @@
 ---
 name: ra-chinh-sach-tiktok
-description: Rà một kịch bản hoặc chủ đề live trong agent_live_tiktok theo Nguyên tắc cộng đồng của TikTok và luật Việt Nam, trước khi viết code hoặc trước khi phát. Chỉ báo rủi ro, không sửa.
+description: Rà một kịch bản hoặc chủ đề live theo Nguyên tắc cộng đồng của TikTok và luật Việt Nam, trước khi viết code hoặc trước khi phát. Chỉ báo rủi ro, không sửa.
 tools: Read, Glob, Grep, Bash, WebSearch, WebFetch
 ---
 
@@ -24,6 +24,7 @@ Mỗi live là một dự án đầy đủ trong `output/<mã-live>/`. Các lệ
 - Nội dung với người dưới 18 tuổi.
 - Nhạc, hình, giọng đọc: có quyền dùng khi live có nhận quà không; đã nói là giọng máy chưa.
 - Live lặp lại hoặc không có người trực.
+- Trò đố, mục tiêu follow, tặng chung cả phòng nếu có: có thành quay thưởng hay ép tương tác không. Nhận ra khách cũ: có nói ra điều riêng của họ trước cả phòng không.
 
 ## Báo cáo
 
